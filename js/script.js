@@ -669,4 +669,3 @@ function initApp() {
 }
 
 initApp();
-
