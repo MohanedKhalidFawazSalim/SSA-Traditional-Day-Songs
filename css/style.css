@@ -573,4 +573,3 @@ html[data-theme="sudan"] button:focus-visible, html[data-theme="sudan"] [role="b
 @media (hover: none) and (pointer: coarse) {
   button, [role="button"] { -webkit-tap-highlight-color: transparent; }
 }
-
