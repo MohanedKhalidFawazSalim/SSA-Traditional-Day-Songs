@@ -1,5 +1,6 @@
 /* ================================================================
-   يوم التراث السوداني - أغاني وأغاني (JavaScript)
+   اليوم التراثي السوداني — أغاني وأغاني (JavaScript)
+   مشغل موسيقى كامل لـ 8 قوائم تشغيل (50 أغنية) بمسارات الملفات الأصلية
    ================================================================ */
 
 const welcomeGreetings = [
@@ -8,445 +9,563 @@ const welcomeGreetings = [
   "انست و شرفت", "شوب شوب", "ديهاني اتا", "لوتانينا", "كندي", "نابياوديا", "ماسكا فيونا"
 ];
 
-const artistMeta = {
-  alkashif: { title: "إبراهيم الكاشف", tag: "أبو الفن السوداني" },
-  osman_hussein: { title: "عثمان حسين", tag: "المدرسة الرومانسية في الغناء" },
-  wardi: { title: "محمد وردي", tag: "إمبراطور الغناء السوداني" },
-  ahmed_almustafa: { title: "أحمد المصطفى", tag: "رائد الأغنية الحديثة" },
-  sayed_khalifa: { title: "سيد خليفة", tag: "سفير الأغنية السودانية" },
-  zidan_ibrahim: { title: "زيدان إبراهيم", tag: "العندليب الأسمر" },
-  mohamed_alamin: { title: "محمد الأمين", tag: "الباشقاف والرباعية" },
-  mustafa_sid_ahmed: { title: "مصطفى سيد أحمد", tag: "صوت الوجدان والوطن" },
-  abdelaziz_dawoud: { title: "عبد العزيز محمد داوود", tag: "أبو داوود - صاحب الحنجرة الذهبية" },
-  albalabil: { title: "فرقة البلابل", tag: "أشهر ثلاثي نسائي سوداني" },
-  mahmoud_abdelaziz: { title: "محمود عبد العزيز", tag: "الحوت - محبوب الشباب" },
-  igd_aljallad: { title: "فرقة عقد الجلاد", tag: "الغناء الجماعي والكورال الملتزم" }
-};
+/* قوائم التشغيل الثمانية بمسارات الملفات الأصلية دون أي تعديل */
+const playlistsData = [
+  {
+    id: "01-mahmoud-abdel-aziz",
+    number: "01",
+    title: "محمود عبد العزيز - الأغنية الحديثة",
+    shortTitle: "محمود عبد العزيز",
+    description: "أعمال الفنان الراحل محمود عبد العزيز التي جددت وجدان الأغنية السودانية الحديثة بروح شبابية وعزف معاصر.",
+    songs: [
+      {
+        id: "al-fat-zaman",
+        title: "الفات زمان",
+        artist: "محمود عبد العزيز",
+        audio: "assets/audios/songs/محمود عبد العزيز _ الفات زمان _mahmoud abdel aziz [kaO5w6i3c-0].mp3"
+      },
+      {
+        id: "zanouba",
+        title: "زينوبة",
+        artist: "محمود عبد العزيز",
+        audio: "assets/audios/songs/محمود عبد العزيز _ زينوبة _ mahmoud abdel aziz, [qZeaPrEeFA4].mp3"
+      },
+      {
+        id: "khawf-al-wajaa",
+        title: "خوف الوجع",
+        artist: "محمود عبد العزيز",
+        audio: "assets/audios/songs/محمود عبد العزيز _ خوف الوجع _ mahmoud abdel aziz [RrhTKLmRlmU].mp3"
+      }
+    ]
+  },
+  {
+    id: "02-kordofan-darfur-tradition",
+    number: "02",
+    title: "تراث كردفان ودارفور وغرب السودان",
+    shortTitle: "كردفان ودارفور",
+    description: "إيقاعات المردوم والجراري وأصوات البادية والجبل من كردفان ودارفور بأصوات رواد الغناء الغربي.",
+    songs: [
+      {
+        id: "abdel-gadir-salim-lemoun-bara",
+        title: "ليمون بارا",
+        artist: "عبد القادر سالم",
+        audio: "assets/audios/songs/ليمون بارا- عبد القادر سالم [1qf3V8CbpVQ].mp3"
+      },
+      {
+        id: "abdel-gadir-salim-hiliya-ya-bassama",
+        title: "حلية يا بسامة",
+        artist: "عبد القادر سالم",
+        audio: "assets/audios/songs/حلية يا بسامة.. عبد القار سالم [XfoXkH3toxw].mp3"
+      },
+      {
+        id: "omar-ehsas-zooli-hoy",
+        title: "زولي هووووي",
+        artist: "عمر إحساس",
+        audio: "assets/audios/songs/أغاني _ زولي هووووي مع الفنان عمر احساس [mp7ypHSoCM4].mp3"
+      },
+      {
+        id: "omar-ehsas-darfur-hamra",
+        title: "تراث دارفوري (حمره)",
+        artist: "عمر إحساس",
+        audio: "assets/audios/songs/عمر إحساس - تراث دارفوري -2-حمره [NYLX9MbWQt8].mp3"
+      },
+      {
+        id: "abdel-rahman-abdallah-sit-al-fereeg",
+        title: "ست الفريق",
+        artist: "عبد الرحمن عبد الله",
+        audio: "assets/audios/songs/عبد الرحمن عبد الله ست الفريق [IM2l1p4dE1Y] (1).mp3"
+      },
+      {
+        id: "abdel-rahman-abdallah-shageesh",
+        title: "شقيش",
+        artist: "عبد الرحمن عبد الله",
+        audio: "assets/audios/songs/عبد الرحمن عبد الله _ شقيش [F64dqeNSPIU].mp3"
+      },
+      {
+        id: "khalil-ismail-jabal-marra",
+        title: "جبل مرة",
+        artist: "خليل إسماعيل",
+        audio: "assets/audios/songs/خليل اسماعيل - جبل مرة - تسجيل تلفزيوني [KhSnDHV5FEk].mp3"
+      },
+      {
+        id: "khalil-ismail-bisahrook-ya-helwa",
+        title: "بسحروك يا حلوة",
+        artist: "خليل إسماعيل",
+        audio: "assets/audios/songs/بسحروك يا حلوة لو شافو الخدود تسجيل قديم - خليل اسماعيل [1xKfpdX1IrA].mp3"
+      }
+    ]
+  },
+  {
+    id: "03-traditional-hamasa",
+    number: "03",
+    title: "أغاني الحماسة والتراث الشعبي",
+    shortTitle: "الحماسة والتراث",
+    description: "أشعار الفروسية والكرم والحماسة الشعبية على إيقاع العرضة والصفقة والربابة والطمبور.",
+    songs: [
+      {
+        id: "khalafalla-hamad-ana-lehom-bagool",
+        title: "أنا ليهم بقول كلام",
+        artist: "خلف الله حمد",
+        audio: "assets/audios/songs/خلف الله حمد انا ليهم بقول كلام [kilKakz_zU4].mp3"
+      },
+      {
+        id: "khalafalla-hamad-sonan-al-baramka",
+        title: "سنن البرامكة",
+        artist: "خلف الله حمد",
+        audio: "assets/audios/songs/خلف الله حمد -- سنن البرامكة [Ly_2dRTv4iY].mp3"
+      },
+      {
+        id: "khalafalla-hamad-al-kandaka",
+        title: "الكنداكة",
+        artist: "خلف الله حمد",
+        audio: "assets/audios/songs/خلف الله حمد - الكنداكه [fxJOtUv5hU4].mp3"
+      },
+      {
+        id: "hamad-alrayah-ajaboni-al-laila-jo",
+        title: "عجبوني الليلة جو",
+        artist: "حمد الريح والمجموعة",
+        audio: "assets/audios/songs/حمد الريح والمجموعة - عجبوني الليلة جو - اغاني واغاني 2010 [N9ZXMGaS_mQ].mp3"
+      },
+      {
+        id: "al-bushra-gad-al-sayed-basaat-shendi",
+        title: "باصات شندي قامن شايلات الشباب",
+        artist: "البشرى جاد السيد",
+        audio: "assets/audios/songs/باصات شندي قامن شايلات الشباب - البشرى جاد السيد [g63VrzwE4Fc].mp3"
+      },
+      {
+        id: "al-bushra-gad-al-sayed-leeh-ya-wazza",
+        title: "ليه يا وزة ما بتعومي",
+        artist: "البشرى جاد السيد",
+        audio: "assets/audios/songs/البشرى جاد السيد - ليه يا وزة ما بتعومي [s3SdOYNuXgg].mp3"
+      }
+    ]
+  },
+  {
+    id: "04-national-patriotic",
+    number: "04",
+    title: "الأغاني الوطنية",
+    shortTitle: "الأغاني الوطنية",
+    description: "أناشيد الاستقلال والانتماء والاعتزاز بأرض السودان وتاريخه الممتد من العطبراوي إلى سيد خليفة والطيب عبد الله.",
+    songs: [
+      {
+        id: "al-atbarawi-ana-soudani",
+        title: "أنا سوداني",
+        artist: "العطبراوي",
+        audio: "assets/audios/songs/العطبراوي انا سوداني [NLf24CkpYt0].mp3"
+      },
+      {
+        id: "al-atbarawi-lan-aheed",
+        title: "لن أحيد (نحن الشعوب الكادحون)",
+        artist: "العطبراوي",
+        audio: "assets/audios/songs/العطبراوي ( لن احيد ) نحن الشعوب الكادحون [wKCpCPjA99Q].mp3"
+      },
+      {
+        id: "sayed-khalifa-kanat-ayam-ya-watani",
+        title: "كانت أيام يا وطني",
+        artist: "سيد خليفة",
+        audio: "assets/audios/songs/سيد خليفة كانت ايام يا وطنى زى الاحلام ياوطنى _ تغريد محمد [03ADeBNuBX8].mp3"
+      },
+      {
+        id: "sayed-khalifa-marhabtain-baladna",
+        title: "مرحبتين بلدنا حبابا",
+        artist: "سيد خليفة",
+        audio: "assets/audios/songs/مرحبتين بلدنا حبابا [G_Ce9f5w-rs].mp3"
+      },
+      {
+        id: "sayed-khalifa-al-faris-al-jahjah",
+        title: "الفارس الجحجاح",
+        artist: "سيد خليفة",
+        audio: "assets/audios/songs/الفنان _ سيد خليفة - الفارس الجحجاح (الاغنية التي غناها للرئيس جعفر نميري) [pj79T3GfMhY].mp3"
+      },
+      {
+        id: "al-tayeb-abdallah-ard-al-habib",
+        title: "أرض الحبيب",
+        artist: "الطيب عبد الله",
+        audio: "assets/audios/songs/الطيب عبدالله - أرض الحبيب Al-Tayeb Abdallah - Ard Alhabib [cf7oaAi6GbU].mp3"
+      }
+    ]
+  },
+  {
+    id: "05-classic-golden-era",
+    number: "05",
+    title: "رواد العصر الذهبي",
+    shortTitle: "رواد العصر الذهبي",
+    description: "قمم الغناء السوداني الكلاسيكي من إذاعة أم درمان والمسارح الكبرى؛ محمد وردي، عثمان حسين، الكابلي، محمد الأمين ورفاقهم.",
+    songs: [
+      {
+        id: "mohammed-wardi-ikajili-kamashka",
+        title: "إيكايجلي كمشكا (بالنوبية)",
+        artist: "محمد وردي",
+        audio: "assets/audios/songs/ايكايجلي كمشكا - محمد وردي [SHdwM15Cjys].mp3"
+      },
+      {
+        id: "osman-hussein-shajan",
+        title: "شجن",
+        artist: "عثمان حسين",
+        audio: "assets/audios/songs/عثمان حسين شجن [pZbpGix6GHs].mp3"
+      },
+      {
+        id: "osman-hussein-min-ajl-hubbi",
+        title: "من أجل حبي",
+        artist: "عثمان حسين",
+        audio: "assets/audios/songs/عثمان حسين من أجل حبي جاي تترجاني أغفر ليك ذنبك ما كفاية الشفتو من نارك وحبك [pjhFeMloyc4].mp3"
+      },
+      {
+        id: "mohammed-al-amin-wad-madani",
+        title: "ود مدني",
+        artist: "محمد الأمين",
+        audio: "assets/audios/songs/ود مدني - محمد الأمين [e9uMVcc3CPs].mp3"
+      },
+      {
+        id: "abdel-karim-al-kabli-gamar-dowerain",
+        title: "قمر دورين",
+        artist: "عبد الكريم الكابلي",
+        audio: "assets/audios/songs/عبد الكريم الكابلي قمر دورين [78hS89imyWY].mp3"
+      },
+      {
+        id: "abdel-karim-al-kabli-ay-sawten-zar",
+        title: "أي صوت زار بالأمس خيالي",
+        artist: "عبد الكريم الكابلي",
+        audio: "assets/audios/songs/عبد الكريم الكابلي - أي صـوت زار بالأمـس خيالـي [4zBrvCzfHEQ].mp3"
+      },
+      {
+        id: "salah-ibn-al-badiya-sal-min-shaariha",
+        title: "سال من شعرها الذهب",
+        artist: "صلاح بن البادية",
+        audio: "assets/audios/songs/صلاح بن البادية - سال من شعرها الذهب [YSmM8V8Et6k].mp3"
+      },
+      {
+        id: "salah-ibn-al-badiya-al-laila-sar",
+        title: "الليلة سار يا عشايا",
+        artist: "صلاح بن البادية",
+        audio: "assets/audios/songs/الفنان صلاح بن البادية ــ الليلة سار يا عشايا عديلة ليك [DRYLfKnD3qk].mp3"
+      },
+      {
+        id: "ahmed-al-jabri-min-taraf-al-habib",
+        title: "من طرف الحبيب",
+        artist: "أحمد الجابري",
+        audio: "assets/audios/songs/أحمد الجابري - من طرف الحبيب (تسجيل آخر) [vqadi8fSFr0].mp3"
+      },
+      {
+        id: "abu-araki-al-bakheit-saharna-al-lail",
+        title: "سهرنا الليل",
+        artist: "أبو عركي البخيت",
+        audio: "assets/audios/songs/أبو عركي البخيت - سهرنا الليل - حفل الدوحة [yPk4C_EZQYc].mp3"
+      },
+      {
+        id: "hamad-alrayah-al-wasiya",
+        title: "الوصية",
+        artist: "حمد الريح",
+        audio: "assets/audios/songs/حمد الريح - الوصية [vW44XLF85kA].mp3"
+      },
+      {
+        id: "abdel-rahim-arqi-afi-minnak",
+        title: "عافي منك",
+        artist: "عبد الرحيم أرقي",
+        audio: "assets/audios/songs/عبدالرحيم ارقي عافي منك [0YXsNxHDbr8].mp3"
+      },
+      {
+        id: "sidi-doushka-narbandi",
+        title: "نربندي",
+        artist: "سيدي دوشكا",
+        audio: "assets/audios/songs/نربندي سيدي دوشكا [x1qACTnYNc4].mp3"
+      }
+    ]
+  },
+  {
+    id: "06-female-pioneers",
+    number: "06",
+    title: "أصوات نسائية",
+    shortTitle: "أصوات نسائية",
+    description: "رائدات الغناء النسائي السوداني من عائشة الفلاتية وثلاثي البلابل وحنان النيل بأعذب الألحان الكلاسيكية.",
+    songs: [
+      {
+        id: "aisha-al-falatiya-yigoo-aaydeen",
+        title: "يجو عايدين",
+        artist: "عائشة الفلاتية",
+        audio: "assets/audios/songs/عائشة الفلاتية _ يجو عايدين _ اغاني سودانية [JUWpB5Pobp8].mp3"
+      },
+      {
+        id: "aisha-al-falatiya-al-dar-ma-dari",
+        title: "الدار الما داري",
+        artist: "عائشة الفلاتية",
+        audio: "assets/audios/songs/عائشة الفلاتية _ الدار الما داري [cKgAMcCHX4U].mp3"
+      },
+      {
+        id: "aisha-al-falatiya-alhan-al-rabee",
+        title: "ألحان الربيع",
+        artist: "عائشة الفلاتية",
+        audio: "assets/audios/songs/عائشة الفلاتية = ألحان الربيع [g-KlH06oVFc].mp3"
+      },
+      {
+        id: "al-balabil-fe-al-teef-aw-fe-al-sahyan",
+        title: "في الطيف أو في الصحيان",
+        artist: "البلابل",
+        audio: "assets/audios/songs/البلابل - في الطيف أو في الصحيان [hPuL9LArsqI].mp3"
+      },
+      {
+        id: "hanan-al-nile-al-mirsal",
+        title: "المرسال",
+        artist: "حنان النيل",
+        audio: "assets/audios/songs/الفنانة حنان النيل - المرسال [5P87yZU-PPQ].mp3"
+      }
+    ]
+  },
+  {
+    id: "07-jazz-and-modern",
+    number: "07",
+    title: "الجاز والتجديد",
+    shortTitle: "الجاز والتجديد",
+    description: "حركة الجاز السوداني والتجديد الموسيقي بقيادة شرحبيل أحمد وسيد خليفة وعبد العزيز العميري بمزيج الساكسفون والجيتار الخماسي.",
+    songs: [
+      {
+        id: "sharhabil-ahmed-law-taaraf-al-shawg",
+        title: "لو تعرف الشوق",
+        artist: "شرحبيل أحمد",
+        audio: "assets/audios/songs/اغنية لو تعرف الشوق شرحبيل احمد 2004 [SNb0J33vdzk].mp3"
+      },
+      {
+        id: "sharhabil-ahmed-al-bahja-fe-ainaik",
+        title: "البهجة في عينيك",
+        artist: "شرحبيل أحمد",
+        audio: "assets/audios/songs/Sharhabil Ahmad البهجة في عينيك [tPiMkeFSQRY].mp3"
+      },
+      {
+        id: "sayed-khalifa-al-mambo-al-soudani",
+        title: "المامبو السوداني",
+        artist: "سيد خليفة",
+        audio: "assets/audios/songs/الفنان _ سيد خليفة _ المامبو السوداني Qoukaa [1PcE8blB8rM].mp3"
+      },
+      {
+        id: "sayed-khalifa-aala-al-gamal-taghar",
+        title: "أعلى الجمال تغار منا",
+        artist: "سيد خليفة",
+        audio: "assets/audios/songs/الفنان الراحل_ سيد خليفه _ أعلي الجمال تغار منا Qoukaa [EV8XWD9QjNA].mp3"
+      },
+      {
+        id: "sayed-khalifa-awadaa-keef",
+        title: "أودع كيف",
+        artist: "سيد خليفة",
+        audio: "assets/audios/songs/سيد خليفة اودع اودع كيف تغريد محمد [-rt6AkmS0u4].mp3"
+      },
+      {
+        id: "abdel-aziz-el-omeiri-kan-badri-alaik",
+        title: "كان بدري عليك",
+        artist: "عبد العزيز العميري",
+        audio: "assets/audios/songs/عبدالعزيز العميري - كان بدري عليك [6qxKOjnfm-I].mp3"
+      },
+      {
+        id: "abdel-aziz-el-omeiri-law-aeesh-zool",
+        title: "لو أعيش زول ليهو قيمة",
+        artist: "عبد العزيز العميري",
+        audio: "assets/audios/songs/عبد العزيز العميرى - لو اعيش زول ليهو قيمة [avSUO5vc8PQ].mp3"
+      }
+    ]
+  },
+  {
+    id: "08-mdeeh-nabawei",
+    number: "08",
+    title: "المدائح النبوية",
+    shortTitle: "المدائح النبوية",
+    description: "المديح النبوي السوداني الأصيل بكلمات حاج الماحي وأداء خالد الصحافة على إيقاع الطار والنوبة الصوفية.",
+    songs: [
+      {
+        id: "khalid-al-sahafa-marhaban-bil-mustafa",
+        title: "مرحبا بالمصطفى",
+        artist: "خالد الصحافة",
+        audio: "assets/audios/songs/خالد الصحافة مرحبا بالمصطفى [sQQHy8uTFdE].mp3"
+      },
+      {
+        id: "khalid-al-sahafa-samh-al-wusoof",
+        title: "سمح الوصوف",
+        artist: "خالد الصحافة",
+        audio: "assets/audios/songs/سمح الوصوف خالد الصحافة كلمات والحان حاج الماحي [DcwJSkSfepg].mp3"
+      }
+    ]
+  }
+];
 
-const songsData = {
-  alkashif: [
-    {
-      title: "أنا أفريقي أنا سوداني",
-      text: "واحدة من أشهر الأغاني الوطنية التي تغنّت بالهوية السودانية والأفريقية.",
-      lyrics: "أنا أفريقي أنا سوداني\nأغنية خالدة رسّخت الانتماء والاعتزاز بالهوية السودانية في الوجدان الشعبي.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "حبيبي غاب",
-      text: "من روائع البدايات الغنائية الحديثة التي قدّمها الكاشف بأسلوبه المتفرد.",
-      lyrics: "أغنية عاطفية تجمع بين رقة اللحن وبساطة التعبير عن الشوق والانتظار.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "الشاغلين فؤادي",
-      text: "من كلاسيكيات الطرب السوداني التي ما زالت تُغنى في المحافل الفنية.",
-      lyrics: "عمل يبرز قدرة إبراهيم الكاشف على الانتقال من غناء الحقيبة إلى الألحان الحديثة.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "الرسائل",
-      text: "أغنية طربية دافئة تحكي شوق المحبين وأمل التلاقي عبر المراسيل.",
-      lyrics: "من المحطات البارزة في مسيرة إبراهيم الكاشف وتجربته اللحنية الرائدة.",
-      image: "",
-      audio: ""
-    }
-  ],
+/* ربط كل أغنية بمعلومات قائمتها لسهولة العرض في وضع الكل والمفضلة */
+const allTracks = [];
+const tracksById = new Map();
+const playlistsMap = new Map();
 
-  osman_hussein: [
-    {
-      title: "شجن",
-      text: "أغنية طويلة وعذبة كتبها الشاعر حسين بازرعة ولحّنها وغناها عثمان حسين.",
-      lyrics: "تُعد «شجن» من قمم الغناء العاطفي السوداني لما تحمله من شجنٍ موسيقي وتصوير شعري بديع.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "الدرب الأخضر",
-      text: "من أشهر أعمال عثمان حسين التي اقترنت بالوجدان السوداني في حقبة التجديد.",
-      lyrics: "تجمع الأغنية بين الإيقاع الهادئ والرومانسية الرصينة في الأداء.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "كيف لا أعشق جمالك",
-      text: "تحفة غنائية تغنّت بالجمال بأسلوب سلس ولحن شجي.",
-      lyrics: "أحد أبرز النماذج التي صنعت لعثمان حسين مكانته كأحد أعمدة الرومانسية في السودان.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "الفراش الحائر",
-      text: "أغنية عاطفية رقيقة تشتهر بمطلعها وبناء جملتها اللحنية الهادئة.",
-      lyrics: "تُظهر براعة عثمان حسين في توظيف الألحان الطويلة المتدرجة في الإحساس.",
-      image: "",
-      audio: ""
-    }
-  ],
+playlistsData.forEach((playlist) => {
+  playlist.songs.forEach((song) => {
+    song.playlistId = playlist.id;
+    song.playlistNumber = playlist.number;
+    song.playlistTitle = playlist.title;
+    song.playlistShortTitle = playlist.shortTitle;
+    allTracks.push(song);
+    tracksById.set(song.id, song);
+  });
+  playlistsMap.set(playlist.id, playlist);
+});
 
-  wardi: [
-    {
-      title: "الطير المهاجر",
-      text: "قصيدة الشاعر صلاح أحمد إبراهيم التي حوّلها محمد وردي إلى أيقونة في الغناء والغربة.",
-      lyrics: "غريب الدار عن وطني.. لحن ملحمي يحكي حنين السودانيين في كل مكان إلى أرض النيل.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "وسط الدائرة",
-      text: "أغنية وطنية ثورية من كلمات الشاعر هاشم صديق، ارتبطت بالحماس الشعبي.",
-      lyrics: "عمل موسيقي ضخم قدّمه وردي بمصاحبة الأوركسترا ليصبح نشيداً حاضراً في كل زمان.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "المرسال",
-      text: "ثنائية رائعة جمعت الشاعر محجوب شريف بالفنان محمد وردي.",
-      lyrics: "تتغنى بالبسطاء والأمل والرسائل الدافئة التي تجمع قلوب الناس.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "الحزن القديم",
-      text: "من كلمات الشاعر إسماعيل حسن، وإحدى أكثر أغنيات وردي عاطفةً وتأثيراً.",
-      lyrics: "تحفة موسيقية تمزج بين الحنين الصادق والقوة الأدائية لصوت وردي.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "لو بهمسة",
-      text: "أغنية عاطفية شهيرة تعكس الجانب الرقيق والدافئ في ألحان محمد وردي.",
-      lyrics: "من الأغنيات المحببة لدى مختلف الأجيال لخفة إيقاعها وعذوبة كلماتها.",
-      image: "",
-      audio: ""
-    }
-  ],
+const FAVORITES_KEY = "sudanese-heritage-favorites-v1";
+const THEME_KEY = "sudanese-heritage-theme-v4";
 
-  ahmed_almustafa: [
-    {
-      title: "بناديها",
-      text: "من روائع أحمد المصطفى التي جمعت بين رصانة الكلمة وجمال اللحن.",
-      lyrics: "أغنية تُجسّد المدرسة الوقورة في الغناء السوداني الكلاسيكي.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "ذكريات الأمس",
-      text: "أغنية حنين تسترجع لحظات الصفاء والألفة بأسلوب طربي أصيل.",
-      lyrics: "من الأعمال التي رسّخت مكانة أحمد المصطفى بين رواد الأغنية الحديثة.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "في سكون الليل",
-      text: "لحن هادئ يأخذ المستمع في رحلة تأمل مع صوت أحمد المصطفى الرخيم.",
-      lyrics: "يمتاز العمل بالهدوء والطرب الصافي البعيد عن التكلف.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "ما أحلى ساعات اللقاء",
-      text: "واحدة من الأغاني المبهجة التي يحتفي فيها الفنان بلحظات الوصل والفرح.",
-      lyrics: "نموذج جميل للأغنية العاطفية المشرقة في مكتبة إذاعة أم درمان.",
-      image: "",
-      audio: ""
+function loadFavorites() {
+  try {
+    const raw = window.localStorage.getItem(FAVORITES_KEY);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return new Set(parsed.filter((id) => typeof id === "string" && tracksById.has(id)));
     }
-  ],
+  } catch (error) {
+    // Ignore storage errors
+  }
+  return new Set();
+}
 
-  sayed_khalifa: [
-    {
-      title: "أزيكم كيفنكم",
-      text: "تحية سودانية دافئة حوّلها سيد خليفة إلى أغنية يتغنى بها الجميع.",
-      lyrics: "أغنية تنبض بروح الترحاب والألفة السودانية وبلهجة محببة للجميع.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "المامبو السوداني",
-      text: "أغنية استعراضية مبهجة نقلت الإيقاع السوداني إلى العالم العربي وأفريقيا.",
-      lyrics: "اشتهرت بإيقاعها الحيوي وروحها المرحة التي جعلت منها علامة فارقة في تاريخ الغناء.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "يا وطني",
-      text: "عمل وطني خالد تغنّى فيه سيد خليفة بحب السودان ووحدته.",
-      lyrics: "من الأغاني الوطنية التي حظيت بحضور واسع في المناسبات والاحتفالات.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "أودعك",
-      text: "أغنية عاطفية مؤثرة تُظهر الجانب الشجي في صوت سيد خليفة.",
-      lyrics: "تجمع بين سلاسة الكلمات والقدرة العالية على إيصال الإحساس.",
-      image: "",
-      audio: ""
-    }
-  ],
-
-  zidan_ibrahim: [
-    {
-      title: "وسط الزهور",
-      text: "من أكثر أغاني زيدان إبراهيم شهرةً ورقةً في تاريخ الغناء العاطفي.",
-      lyrics: "تألّق فيها العندليب الأسمر بأدائه الحساس ولحنها المتدفق بالعذوبة.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "في الليلة ديك",
-      text: "أغنية تحكي لحظة لقاء لا تُنسى بأسلوب سردي شاعري جميل.",
-      lyrics: "واحدة من الأغنيات التي يتفاعل معها الجمهور منذ النغمة الأولى.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "كنوز محبة",
-      text: "عمل غنائي بديع يعبّر عن الوفاء وتقدير المحبة الصادقة.",
-      lyrics: "من الأغاني التي شكّلت بصمة زيدان إبراهيم الخاصة في قلوب محبيه.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "أيامنا",
-      text: "أغنية حنين إلى الذكريات الجميلة والأيام الخوالي.",
-      lyrics: "تبرز خامة زيدان الصوتية الدافئة وقدرته على تطويع اللحن.",
-      image: "",
-      audio: ""
-    }
-  ],
-
-  mohamed_alamin: [
-    {
-      title: "بتتعلم من الأيام",
-      text: "من كلمات الشاعر فضل الله محمد، وألحان وغناء الموسيقار محمد الأمين.",
-      lyrics: "تحكي عن التجربة الإنسانية والنضج العاطفي في قالب موسيقي بديع.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "زاد الشجون",
-      text: "أغنية طربية متكاملة البناء اللحني من روائع محمد الأمين.",
-      lyrics: "تُظهر براعة محمد الأمين في التوزيع والتنقل بين المقامات والسلالم.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "قلنا ما ممكن تسافر",
-      text: "من أشهر الأغاني التي ارتبطت بوجدان المستمعين ومجالس السمر.",
-      lyrics: "جمع فيها بين الحوار العاطفي اللطيف والإيقاع المتماسك.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "أربعة سنين",
-      text: "عمل غنائي يحكي قصة صبر وانتظار طويل بأسلوب راقٍ ومؤثر.",
-      lyrics: "من المحطات المحورية في مسيرة الموسيقار محمد الأمين.",
-      image: "",
-      audio: ""
-    }
-  ],
-
-  mustafa_sid_ahmed: [
-    {
-      title: "عم عبد الرحيم",
-      text: "قصيدة الشاعر محمد الحسن سالم حمّيد التي غنّاها مصطفى سيد أحمد للناس البسطاء.",
-      lyrics: "تروي سيرة الكادحين وتفاصيل الشارع السوداني بصدق إنساني عميق.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "نورا",
-      text: "واحدة من أشهر الثنائيات التي جمعت مصطفى سيد أحمد بالشاعر حمّيد.",
-      lyrics: "أغنية مليئة بالرمزية والجمال الشعري واللحن الشجي المؤثر.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "وضاحة",
-      text: "من الأغنيات المحبوبة التي تحمل إشراقاً ودفئاً في التعبير.",
-      lyrics: "تُظهر حساسية مصطفى سيد أحمد العالية في اختيار الكلمة الصادقة.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "الحزن النبيل",
-      text: "أغنية عميقة تعبّر عن الكبرياء والوفاء وسط قسوة الأيام.",
-      lyrics: "أحد الأعمال التي جعلت من مصطفى سيد أحمد صوتاً استثنائياً في جيله.",
-      image: "",
-      audio: ""
-    }
-  ],
-
-  abdelaziz_dawoud: [
-    {
-      title: "ضنين الوعد",
-      text: "من أشهر أغنيات عبد العزيز محمد داوود التي تُظهر قوة صوته وتطريبه.",
-      lyrics: "علامة بارزة في مكتبة الغناء السوداني الكلاسيكي.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "أحلام العذارى",
-      text: "أغنية طربية رائعة تمزج بين الفخامة الصوتية وعذوبة اللحن.",
-      lyrics: "ما زالت واحدة من أكثر أغاني «أبو داوود» حضوراً وترديداً.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "في رونق الصبح البديع",
-      text: "وصف شعري بديع للطبيعة والجمال بصوت أبو داوود الرخيم.",
-      lyrics: "تُبرز جماليات الغناء الصباحي المشرق في التراث السوداني.",
-      image: "",
-      audio: ""
-    }
-  ],
-
-  albalabil: [
-    {
-      title: "سكة سفر",
-      text: "أغنية ارتبطت بالوداع والأمل في لقاءٍ قريب بأصوات البلابل المتناغمة.",
-      lyrics: "من أشهر أعمال ثلاثي الأخوات (آمال وهادية وحياة) في السبعينيات.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "مشوار",
-      text: "أغنية خفيفة الظل والإيقاع تحكي عن الألفة والمودة.",
-      lyrics: "تجسيد رائع للتناغم الصوتي الذي اشتهرت به فرقة البلابل.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "لون المنقة",
-      text: "أغنية فولكلورية مبهجة مستوحاة من الطبيعة والجمال السوداني.",
-      lyrics: "اشتهرت ببساطتها وإيقاعها الراقص المحبب في الأفراح.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "حبيبي تعال",
-      text: "من الأغاني العاطفية الجميلة التي قدّمتها الفرقة بانسجام صوتي لافت.",
-      lyrics: "تؤكد بصمة البلابل الفريدة في الغناء الجماعي النسائي.",
-      image: "",
-      audio: ""
-    }
-  ],
-
-  mahmoud_abdelaziz: [
-    {
-      title: "نور العين",
-      text: "من أشهر أغنيات الفنان الراحل محمود عبد العزيز التي رددتها الأجيال.",
-      lyrics: "تجمع بين الإيقاع الشبابي الحيوي والإحساس الصادق.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "سيب عنادك",
-      text: "أغنية جماهيرية حاضرة بقوة في حفلات «الحوت» وتسجيلاته.",
-      lyrics: "تمتاز بخفة ظلها وقربها من لغة الناس اليومية.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "لهيب الشوق",
-      text: "أغنية عاطفية تُبرز المساحات الصوتية القوية لمحمود عبد العزيز.",
-      lyrics: "من أكثر الأعمال التي رسّخت جماهيريته الواسعة في السودان.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "جاي تفتش الماضي",
-      text: "عمل عاطفي مؤثر يحكي عن العتاب بعد فوات الأوان.",
-      lyrics: "من الأغاني الأيقونية التي يعشقها جمهور «الحوت» في كل مكان.",
-      image: "",
-      audio: ""
-    }
-  ],
-
-  igd_aljallad: [
-    {
-      title: "مسدار أبو السرة",
-      text: "قصيدة الشاعر محمد طه القدّال في أداء مسرحي وغنائي مبهر للفرقة.",
-      lyrics: "تمزج بين الكلمة الشعبية الأصيلة والتوزيع الكورالي المتعدد الأصوات.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "أمونة",
-      text: "من أشهر أغاني عقد الجلاد التي جمعت بين التراث السوداني والروح المعاصرة.",
-      lyrics: "تحتفي بالأم والأسرة والبساطة في لوحة موسيقية مؤثرة.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "الطمبارة والغناي",
-      text: "عمل يعكس روح الغناء الجماعي السوداني وتناغم الآلات الشعبية.",
-      lyrics: "من الأغاني التي تُظهر هوية عقد الجلاد المميزة على المسرح.",
-      image: "",
-      audio: ""
-    },
-    {
-      title: "حليوة",
-      text: "أغنية عذبة بأداء كورالي دافئ تحتفي بالجمال والإنسان.",
-      lyrics: "من المحطات المحببة في رصيد فرقة عقد الجلاد الغنائي.",
-      image: "",
-      audio: ""
-    }
-  ]
-};
+function saveFavorites(favSet) {
+  try {
+    window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(Array.from(favSet)));
+  } catch (error) {
+    // Ignore storage errors
+  }
+}
 
 const appState = {
   currentScreen: "screen-welcome",
-  currentArtist: "alkashif",
-  currentSongIndex: 0,
-  isDetailsRevealed: false,
-  touchStartX: 0,
-  touchEndX: 0
+  scope: "playlist", // "playlist" | "all" | "favorites"
+  currentPlaylistId: playlistsData[0].id,
+  searchQuery: "",
+  visibleTracks: playlistsData[0].songs.slice(),
+  activeQueue: playlistsData[0].songs.slice(),
+  currentTrackId: playlistsData[0].songs[0].id,
+  isPlaying: false,
+  isShuffle: false,
+  repeatMode: "all", // "off" | "all" | "one"
+  isSeeking: false,
+  favorites: loadFavorites()
 };
 
-const getElement = (id) => document.getElementById(id);
+const getEl = (id) => document.getElementById(id);
+
 const dom = {
   screens: document.querySelectorAll(".screen"),
-  welcomeScreen: getElement("screen-welcome"),
-  floatingGreetings: getElement("floating-greetings"),
-  bubbleHub: getElement("bubble-hub"),
-  bubbleCenter: getElement("bubble-center"),
+  welcomeScreen: getEl("screen-welcome"),
+  floatingGreetings: getEl("floating-greetings"),
+  bubbleHub: getEl("bubble-hub"),
+  bubbleCenter: getEl("bubble-center"),
   bubbleBranches: document.querySelectorAll(".bubble-branch"),
-  hubConnectorsSvg: getElement("hub-connectors"),
-  flashcardEl: getElement("flashcard-card"),
-  flashcardCategoryBadge: getElement("flashcard-category-badge"),
-  flashcardCategoryTitle: getElement("flashcard-category-title"),
-  flashcardTag: getElement("flashcard-tag"),
-  flashcardTitle: getElement("flashcard-title"),
-  flashcardText: getElement("flashcard-text"),
-  flashcardAudioContainer: getElement("flashcard-audio-container"),
-  flashcardAudio: getElement("flashcard-audio"),
-  btnRevealAnswer: getElement("btn-reveal-answer"),
-  flashcardAnswerBox: getElement("flashcard-answer-box"),
-  flashcardAnswerText: getElement("flashcard-answer-text"),
-  flashcardImageContainer: getElement("flashcard-image-container"),
-  flashcardImage: getElement("flashcard-image"),
-  flashcardCounter: getElement("flashcard-counter"),
-  flashcardDots: getElement("flashcard-dots"),
-  btnPrevCard: getElement("btn-prev-card"),
-  btnNextCard: getElement("btn-next-card"),
-  btnPrevMobile: getElement("btn-prev-card-mobile"),
-  btnNextMobile: getElement("btn-next-card-mobile")
+  hubConnectorsSvg: getEl("hub-connectors"),
+
+  /* Player Screen Header & Scope Tabs */
+  playerCategoryBadge: getEl("player-category-badge"),
+  scopePlaylistBtn: getEl("scope-playlist"),
+  scopeAllBtn: getEl("scope-all"),
+  scopeFavoritesBtn: getEl("scope-favorites"),
+  favoritesCount: getEl("favorites-count"),
+  playlistSwitcher: getEl("playlist-switcher"),
+
+  /* Now Playing Panel */
+  playerDisc: getEl("player-disc"),
+  playerDiscNum: getEl("player-disc-num"),
+  playerPlaylistTag: getEl("player-playlist-tag"),
+  playerSongTitle: getEl("player-song-title"),
+  btnFavCurrent: getEl("btn-fav-current"),
+  playerSongArtist: getEl("player-song-artist"),
+  playerCurrentTime: getEl("player-current-time"),
+  playerDuration: getEl("player-duration"),
+  playerSeek: getEl("player-seek"),
+  btnShuffle: getEl("btn-shuffle"),
+  btnPrevTrack: getEl("btn-prev-track"),
+  btnPlayPause: getEl("btn-play-pause"),
+  btnNextTrack: getEl("btn-next-track"),
+  btnRepeat: getEl("btn-repeat"),
+  repeatOneBadge: getEl("repeat-one-badge"),
+  iconPlay: getEl("icon-play"),
+  iconPause: getEl("icon-pause"),
+  btnMute: getEl("btn-mute"),
+  iconVolOn: getEl("icon-vol-on"),
+  iconVolOff: getEl("icon-vol-off"),
+  playerVolume: getEl("player-volume"),
+  playerAudioStatus: getEl("player-audio-status"),
+  audioEl: getEl("audio-element"),
+
+  /* Tracks List Panel */
+  playlistHeading: getEl("playlist-heading"),
+  playlistDescription: getEl("playlist-description"),
+  playlistSubmeta: getEl("playlist-submeta"),
+  btnPlayAll: getEl("btn-play-all"),
+  btnShuffleAll: getEl("btn-shuffle-all"),
+  trackSearch: getEl("track-search"),
+  playlistTracklist: getEl("playlist-tracklist"),
+  playlistEmpty: getEl("playlist-empty")
 };
 
-function stopAudioPlayback() {
-  if (!dom.flashcardAudio) return;
-  dom.flashcardAudio.pause();
-  dom.flashcardAudio.currentTime = 0;
+function formatSongCount(count) {
+  if (count === 0) return "لا توجد أغنيات";
+  if (count === 1) return "أغنية واحدة";
+  if (count === 2) return "أغنيتان";
+  if (count >= 3 && count <= 10) return `${count} أغنيات`;
+  return `${count} أغنية`;
 }
 
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${String(secs).padStart(2, "0")}`;
+}
+
+function encodeAudioPath(path) {
+  return path
+    .split("/")
+    .map((segment) => encodeURIComponent(segment))
+    .join("/");
+}
+
+function getCurrentPlaylist() {
+  return playlistsMap.get(appState.currentPlaylistId) || playlistsData[0];
+}
+
+function getCurrentTrack() {
+  return tracksById.get(appState.currentTrackId) || playlistsData[0].songs[0];
+}
+
+function stopAudioPlayback() {
+  if (!dom.audioEl) return;
+  dom.audioEl.pause();
+  dom.audioEl.currentTime = 0;
+  setPlayingUI(false);
+}
+
+function setPlayingUI(playing) {
+  appState.isPlaying = playing;
+  if (dom.iconPlay) dom.iconPlay.hidden = playing;
+  if (dom.iconPause) dom.iconPause.hidden = !playing;
+  if (dom.btnPlayPause) {
+    dom.btnPlayPause.setAttribute("aria-label", playing ? "إيقاف مؤقت" : "تشغيل");
+  }
+  if (dom.playerDisc) {
+    dom.playerDisc.classList.toggle("is-playing", playing);
+  }
+  updateActiveTrackRowUI();
+}
+
+function setStatusMessage(message) {
+  if (!dom.playerAudioStatus) return;
+  if (message) {
+    dom.playerAudioStatus.textContent = message;
+    dom.playerAudioStatus.hidden = false;
+  } else {
+    dom.playerAudioStatus.textContent = "";
+    dom.playerAudioStatus.hidden = true;
+  }
+}
+
+/* ================================================================
+   التنقل بين الشاشات
+   ================================================================ */
 function navigateToScreen(targetId) {
-  const targetScreen = getElement(targetId);
+  const targetScreen = getEl(targetId);
   if (!targetScreen || targetId === appState.currentScreen) return;
 
-  if (appState.currentScreen === "screen-flashcards") {
+  if (appState.currentScreen === "screen-player" && targetId !== "screen-player") {
     stopAudioPlayback();
   }
 
@@ -464,6 +583,9 @@ function navigateToScreen(targetId) {
   }
 }
 
+/* ================================================================
+   1. شاشة الترحيب
+   ================================================================ */
 function createFloatingGreetings() {
   if (!dom.floatingGreetings) return;
   dom.floatingGreetings.replaceChildren();
@@ -476,10 +598,10 @@ function createFloatingGreetings() {
     wordEl.className = `floating-word ${colorModifiers[index % colorModifiers.length]}`.trim();
     wordEl.textContent = phrase;
     wordEl.style.left = `${lanes[index % lanes.length]}%`;
-    wordEl.style.fontSize = `clamp(1rem, ${1.15 + (index % 4) * .28}vw + .5rem, 2.2rem)`;
+    wordEl.style.fontSize = `clamp(1rem, ${1.15 + (index % 4) * 0.28}vw + .5rem, 2.2rem)`;
     wordEl.style.animationDuration = `${15 + (index % 5) * 3.2}s`;
     wordEl.style.animationDelay = `${-(index * 2.1)}s`;
-    wordEl.style.setProperty("--word-opacity", (0.35 + (index % 3) * .16).toFixed(2));
+    wordEl.style.setProperty("--word-opacity", (0.35 + (index % 3) * 0.16).toFixed(2));
     wordEl.style.setProperty("--drift-x", `${(index % 2 === 0 ? 1 : -1) * (10 + (index % 3) * 8)}px`);
     dom.floatingGreetings.appendChild(wordEl);
   });
@@ -488,7 +610,9 @@ function createFloatingGreetings() {
 function initWelcomeScreen() {
   createFloatingGreetings();
   const enterHub = () => {
-    if (appState.currentScreen === "screen-welcome") navigateToScreen("screen-music-hub");
+    if (appState.currentScreen === "screen-welcome") {
+      navigateToScreen("screen-music-hub");
+    }
   };
   dom.welcomeScreen.addEventListener("click", enterHub);
   dom.welcomeScreen.addEventListener("keydown", (event) => {
@@ -508,6 +632,9 @@ function initNavigationButtons() {
   });
 }
 
+/* ================================================================
+   2. شاشة الفئات الثمانية (Bubble Hub)
+   ================================================================ */
 function drawHubConnectors() {
   const svg = dom.hubConnectorsSvg;
   const hub = dom.bubbleHub;
@@ -542,179 +669,573 @@ function drawHubConnectors() {
   });
 }
 
-function initArtistHub() {
+function initCategoriesHub() {
   dom.bubbleBranches.forEach((branch) => {
-    const artistKey = branch.getAttribute("data-artist");
-    const songsCount = (songsData[artistKey] || []).length;
+    const playlistId = branch.getAttribute("data-playlist");
+    const playlist = playlistsMap.get(playlistId);
+    if (!playlist) return;
+
     const metaEl = branch.querySelector(".bubble-branch-meta");
-    if (metaEl && songsCount) {
-      metaEl.textContent = songsCount === 1 ? "أغنية واحدة" : `${songsCount} أغنيات`;
+    if (metaEl) {
+      metaEl.textContent = formatSongCount(playlist.songs.length);
     }
 
     branch.addEventListener("click", () => {
-      if (artistKey && songsData[artistKey]) openArtistSongs(artistKey);
+      openPlaylist(playlist.id, false);
     });
   });
 }
 
-function formatCounterNumber(number) {
-  return String(number).padStart(2, "0");
-}
+/* ================================================================
+   3. مشغل الموسيقى وقوائم التشغيل الثمانية
+   ================================================================ */
+function buildPlaylistSwitcher() {
+  if (!dom.playlistSwitcher) return;
+  dom.playlistSwitcher.replaceChildren();
 
-function buildProgressDots() {
-  const songs = songsData[appState.currentArtist] || [];
-  dom.flashcardDots.replaceChildren();
-
-  songs.forEach((song, index) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "flashcard-dot";
-    dot.setAttribute("aria-label", `الانتقال إلى أغنية ${song.title}`);
-    dot.addEventListener("click", () => {
-      if (index === appState.currentSongIndex) return;
-      const direction = index > appState.currentSongIndex ? "next" : "prev";
-      appState.currentSongIndex = index;
-      renderSongCard(direction);
+  playlistsData.forEach((pl) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "playlist-tab";
+    tab.dataset.playlistId = pl.id;
+    tab.innerHTML = `<span class="playlist-tab-num">${pl.number}</span><span>${pl.shortTitle}</span>`;
+    tab.addEventListener("click", () => {
+      openPlaylist(pl.id, false);
     });
-    dom.flashcardDots.appendChild(dot);
+    dom.playlistSwitcher.appendChild(tab);
   });
 }
 
-function setDetailsVisibility(show) {
-  appState.isDetailsRevealed = show;
-  if (!dom.flashcardAnswerBox || !dom.btnRevealAnswer) return;
+function updateScopeAndSwitcherUI() {
+  const isPlaylistScope = appState.scope === "playlist";
+  const isAllScope = appState.scope === "all";
+  const isFavScope = appState.scope === "favorites";
 
-  dom.flashcardAnswerBox.hidden = !show;
-  dom.flashcardAnswerBox.classList.toggle("is-visible", show);
-  dom.btnRevealAnswer.setAttribute("aria-expanded", String(show));
-  dom.btnRevealAnswer.querySelector("span").textContent = show ? "إخفاء التفاصيل" : "تفاصيل الأغنية";
+  dom.scopePlaylistBtn.classList.toggle("is-active", isPlaylistScope);
+  dom.scopePlaylistBtn.setAttribute("aria-selected", String(isPlaylistScope));
+
+  dom.scopeAllBtn.classList.toggle("is-active", isAllScope);
+  dom.scopeAllBtn.setAttribute("aria-selected", String(isAllScope));
+
+  dom.scopeFavoritesBtn.classList.toggle("is-active", isFavScope);
+  dom.scopeFavoritesBtn.setAttribute("aria-selected", String(isFavScope));
+
+  if (dom.favoritesCount) {
+    dom.favoritesCount.textContent = String(appState.favorites.size);
+  }
+
+  if (dom.playlistSwitcher) {
+    dom.playlistSwitcher.querySelectorAll(".playlist-tab").forEach((tab) => {
+      const active = isPlaylistScope && tab.dataset.playlistId === appState.currentPlaylistId;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-current", active ? "true" : "false");
+    });
+  }
 }
 
-function openArtistSongs(artistKey) {
-  appState.currentArtist = artistKey;
-  appState.currentSongIndex = 0;
-  const meta = artistMeta[artistKey];
-  dom.flashcardCategoryBadge.textContent = meta.title;
-  dom.flashcardCategoryTitle.textContent = meta.title;
-  dom.flashcardTag.textContent = meta.tag;
-  buildProgressDots();
-  renderSongCard();
-  navigateToScreen("screen-flashcards");
+function computeVisibleTracks() {
+  let base;
+  if (appState.scope === "all") {
+    base = allTracks;
+  } else if (appState.scope === "favorites") {
+    base = allTracks.filter((track) => appState.favorites.has(track.id));
+  } else {
+    base = getCurrentPlaylist().songs;
+  }
+
+  const query = appState.searchQuery.trim().toLowerCase();
+  if (!query) return base.slice();
+
+  return base.filter((track) => {
+    return (
+      track.title.toLowerCase().includes(query) ||
+      track.artist.toLowerCase().includes(query) ||
+      track.playlistTitle.toLowerCase().includes(query)
+    );
+  });
 }
 
-function renderSongCard(direction = null) {
-  const songs = songsData[appState.currentArtist] || [];
-  const total = songs.length;
-  const index = appState.currentSongIndex;
-  const song = songs[index];
+function renderCollectionView() {
+  updateScopeAndSwitcherUI();
+
+  const playlist = getCurrentPlaylist();
+  appState.visibleTracks = computeVisibleTracks();
+
+  if (appState.scope === "playlist") {
+    dom.playerCategoryBadge.textContent = playlist.shortTitle;
+    dom.playlistHeading.textContent = playlist.title;
+    dom.playlistDescription.textContent = playlist.description;
+    dom.playlistSubmeta.textContent = `${formatSongCount(appState.visibleTracks.length)} · قائمة تشغيل ${playlist.number}`;
+  } else if (appState.scope === "all") {
+    dom.playerCategoryBadge.textContent = "كل الأغاني";
+    dom.playlistHeading.textContent = "كامل أرشيف الأغاني السودانية";
+    dom.playlistDescription.textContent = "جميع التسجيلات الخمسين المصنفة ضمن ثماني قوائم تشغيل في مكان واحد.";
+    dom.playlistSubmeta.textContent = `${formatSongCount(appState.visibleTracks.length)} · 8 قوائم تشغيل`;
+  } else {
+    dom.playerCategoryBadge.textContent = "المفضلة";
+    dom.playlistHeading.textContent = "الأغاني المفضلة";
+    dom.playlistDescription.textContent = "الأغاني التي أضفتها إلى قائمتك المفضلة للوصول السريع والاستماع المتواصل.";
+    dom.playlistSubmeta.textContent = formatSongCount(appState.visibleTracks.length);
+  }
+
+  renderTracklist(appState.visibleTracks);
+}
+
+function openPlaylist(playlistId, autoPlay = false) {
+  const playlist = playlistsMap.get(playlistId);
+  if (!playlist) return;
+
+  appState.scope = "playlist";
+  appState.currentPlaylistId = playlist.id;
+  appState.searchQuery = "";
+  if (dom.trackSearch) dom.trackSearch.value = "";
+  appState.activeQueue = playlist.songs.slice();
+
+  renderCollectionView();
+
+  const currentTrack = getCurrentTrack();
+  const shouldLoadFirst = autoPlay || !currentTrack || currentTrack.playlistId !== playlist.id || appState.currentScreen !== "screen-player";
+  if (shouldLoadFirst && playlist.songs.length > 0) {
+    loadTrack(playlist.songs[0], autoPlay);
+  }
+
+  if (appState.currentScreen !== "screen-player") {
+    navigateToScreen("screen-player");
+  }
+}
+
+function setScope(nextScope) {
+  if (appState.scope === nextScope) return;
+  appState.scope = nextScope;
+  appState.searchQuery = "";
+  if (dom.trackSearch) dom.trackSearch.value = "";
+  renderCollectionView();
+}
+
+function createHeartSvg() {
+  return `<svg viewBox="0 0 24 24" class="heart-svg" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>`;
+}
+
+function renderTracklist(tracks) {
+  if (!dom.playlistTracklist) return;
+  dom.playlistTracklist.replaceChildren();
+
+  const isEmpty = tracks.length === 0;
+  if (dom.playlistEmpty) {
+    dom.playlistEmpty.hidden = !isEmpty;
+    if (isEmpty) {
+      dom.playlistEmpty.textContent =
+        appState.scope === "favorites" && appState.favorites.size === 0
+          ? "لم تضف أي أغنية إلى المفضلة بعد. اضغط على أيقونة القلب بجانب أي أغنية لحفظها هنا."
+          : "لا توجد أغاني مطابقة لبحثك حالياً.";
+    }
+  }
+
+  if (dom.btnPlayAll) dom.btnPlayAll.disabled = isEmpty;
+  if (dom.btnShuffleAll) dom.btnShuffleAll.disabled = isEmpty;
+
+  tracks.forEach((song, index) => {
+    const li = document.createElement("li");
+    li.className = "track-item";
+
+    const rowBtn = document.createElement("button");
+    rowBtn.type = "button";
+    rowBtn.className = "track-row";
+    rowBtn.dataset.trackId = song.id;
+    rowBtn.dataset.index = String(index);
+
+    const numText = String(index + 1).padStart(2, "0");
+    const artistLine =
+      appState.scope === "playlist"
+        ? song.artist
+        : `${song.artist} · ${song.playlistShortTitle}`;
+
+    rowBtn.innerHTML = `
+      <span class="track-row-right">
+        <span class="track-index-box">${numText}</span>
+        <span class="track-info">
+          <span class="track-title"></span>
+          <span class="track-artist"></span>
+        </span>
+      </span>
+      <span class="track-action-label">تشغيل</span>
+    `;
+
+    rowBtn.querySelector(".track-title").textContent = song.title;
+    rowBtn.querySelector(".track-artist").textContent = artistLine;
+
+    rowBtn.addEventListener("click", () => {
+      if (song.id === appState.currentTrackId && dom.audioEl.getAttribute("src")) {
+        togglePlayPause();
+      } else {
+        appState.activeQueue = tracks.slice();
+        loadTrack(song, true);
+      }
+    });
+
+    const favBtn = document.createElement("button");
+    favBtn.type = "button";
+    const isFav = appState.favorites.has(song.id);
+    favBtn.className = `btn-fav-icon${isFav ? " is-fav" : ""}`;
+    favBtn.dataset.favId = song.id;
+    favBtn.setAttribute("aria-pressed", String(isFav));
+    favBtn.setAttribute("aria-label", isFav ? "إزالة من المفضلة" : "إضافة للمفضلة");
+    favBtn.title = isFav ? "إزالة من المفضلة" : "إضافة للمفضلة";
+    favBtn.innerHTML = createHeartSvg();
+
+    favBtn.addEventListener("click", () => {
+      toggleFavorite(song.id);
+    });
+
+    li.appendChild(rowBtn);
+    li.appendChild(favBtn);
+    dom.playlistTracklist.appendChild(li);
+  });
+
+  updateActiveTrackRowUI();
+}
+
+function updateActiveTrackRowUI() {
+  if (!dom.playlistTracklist) return;
+  dom.playlistTracklist.querySelectorAll(".track-row").forEach((row) => {
+    const trackId = row.dataset.trackId;
+    const idx = Number(row.dataset.index);
+    const isCurrent = trackId === appState.currentTrackId;
+    row.classList.toggle("is-active", isCurrent);
+
+    const indexBox = row.querySelector(".track-index-box");
+    const actionLabel = row.querySelector(".track-action-label");
+    if (!indexBox || !actionLabel) return;
+
+    if (isCurrent && appState.isPlaying) {
+      indexBox.innerHTML = `<span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>`;
+      actionLabel.textContent = "يُشغَّل الآن";
+    } else {
+      indexBox.textContent = String(idx + 1).padStart(2, "0");
+      actionLabel.textContent = isCurrent ? "متوقف" : "تشغيل";
+    }
+  });
+}
+
+function updateFavoriteButtonsUI() {
+  if (dom.favoritesCount) {
+    dom.favoritesCount.textContent = String(appState.favorites.size);
+  }
+
+  const currentTrack = getCurrentTrack();
+  if (dom.btnFavCurrent && currentTrack) {
+    const isFav = appState.favorites.has(currentTrack.id);
+    dom.btnFavCurrent.classList.toggle("is-fav", isFav);
+    dom.btnFavCurrent.setAttribute("aria-pressed", String(isFav));
+    dom.btnFavCurrent.setAttribute("aria-label", isFav ? "إزالة من المفضلة" : "إضافة للمفضلة");
+  }
+
+  if (dom.playlistTracklist) {
+    dom.playlistTracklist.querySelectorAll("[data-fav-id]").forEach((btn) => {
+      const isFav = appState.favorites.has(btn.dataset.favId);
+      btn.classList.toggle("is-fav", isFav);
+      btn.setAttribute("aria-pressed", String(isFav));
+      btn.setAttribute("aria-label", isFav ? "إزالة من المفضلة" : "إضافة للمفضلة");
+      btn.title = isFav ? "إزالة من المفضلة" : "إضافة للمفضلة";
+    });
+  }
+}
+
+function toggleFavorite(trackId) {
+  if (!tracksById.has(trackId)) return;
+  if (appState.favorites.has(trackId)) {
+    appState.favorites.delete(trackId);
+  } else {
+    appState.favorites.add(trackId);
+  }
+  saveFavorites(appState.favorites);
+
+  if (appState.scope === "favorites") {
+    renderCollectionView();
+  }
+  updateFavoriteButtonsUI();
+}
+
+function loadTrack(song, autoPlay = false) {
   if (!song) return;
 
-  stopAudioPlayback();
+  appState.currentTrackId = song.id;
+  dom.playerDiscNum.textContent = song.playlistNumber;
+  dom.playerPlaylistTag.textContent = `قائمة ${song.playlistNumber} · ${song.playlistTitle}`;
+  dom.playerSongTitle.textContent = song.title;
+  dom.playerSongArtist.textContent = song.artist;
+  dom.playerCurrentTime.textContent = "0:00";
+  dom.playerDuration.textContent = "0:00";
+  dom.playerSeek.value = "0";
+  dom.playerSeek.max = "100";
+  setStatusMessage("");
+  updateFavoriteButtonsUI();
 
-  dom.flashcardEl.classList.remove("card-anim-next", "card-anim-prev");
-  if (direction) {
-    void dom.flashcardEl.offsetWidth;
-    dom.flashcardEl.classList.add(direction === "next" ? "card-anim-next" : "card-anim-prev");
-  }
+  dom.audioEl.pause();
+  dom.audioEl.src = encodeAudioPath(song.audio);
+  dom.audioEl.load();
 
-  dom.flashcardTitle.textContent = song.title;
-  dom.flashcardText.textContent = song.text;
-
-  if (song.lyrics && song.lyrics.trim()) {
-    dom.flashcardAnswerText.textContent = song.lyrics;
-    dom.btnRevealAnswer.hidden = false;
-    setDetailsVisibility(false);
+  if (autoPlay) {
+    playCurrentAudio();
   } else {
-    dom.flashcardAnswerText.textContent = "";
-    dom.btnRevealAnswer.hidden = true;
-    setDetailsVisibility(false);
+    setPlayingUI(false);
   }
+}
 
-  if (song.audio && song.audio.trim()) {
-    dom.flashcardAudio.src = song.audio;
-    dom.flashcardAudioContainer.hidden = false;
+function playCurrentAudio() {
+  if (!dom.audioEl) return;
+  setStatusMessage("");
+  const playPromise = dom.audioEl.play();
+  if (playPromise && typeof playPromise.then === "function") {
+    playPromise
+      .then(() => {
+        setPlayingUI(true);
+      })
+      .catch(() => {
+        setPlayingUI(false);
+        const song = getCurrentTrack();
+        if (song) {
+          setStatusMessage(`تعذّر تشغيل الملف الصوتي، تأكد من وجوده في المسار: ${song.audio}`);
+        }
+      });
+  }
+}
+
+function togglePlayPause() {
+  if (!dom.audioEl) return;
+  if (appState.isPlaying) {
+    dom.audioEl.pause();
+    setPlayingUI(false);
   } else {
-    dom.flashcardAudio.removeAttribute("src");
-    dom.flashcardAudio.load();
-    dom.flashcardAudioContainer.hidden = true;
+    if (!dom.audioEl.getAttribute("src")) {
+      loadTrack(getCurrentTrack(), true);
+    } else {
+      playCurrentAudio();
+    }
   }
+}
 
-  if (song.image && song.image.trim()) {
-    dom.flashcardImage.src = song.image;
-    dom.flashcardImage.alt = song.title;
-    dom.flashcardImageContainer.classList.remove("is-empty");
+function getWorkingQueue() {
+  if (appState.activeQueue.length > 0) return appState.activeQueue;
+  if (appState.visibleTracks.length > 0) return appState.visibleTracks;
+  return getCurrentPlaylist().songs;
+}
+
+function playNextTrack() {
+  const queue = getWorkingQueue();
+  const total = queue.length;
+  if (total === 0) return;
+
+  const currentIdx = queue.findIndex((t) => t.id === appState.currentTrackId);
+  let nextIdx;
+
+  if (appState.isShuffle && total > 1) {
+    do {
+      nextIdx = Math.floor(Math.random() * total);
+    } while (nextIdx === currentIdx);
   } else {
-    dom.flashcardImage.removeAttribute("src");
-    dom.flashcardImage.alt = "";
-    dom.flashcardImageContainer.classList.add("is-empty");
+    nextIdx = currentIdx < 0 ? 0 : (currentIdx + 1) % total;
   }
 
-  dom.flashcardCounter.textContent = `${formatCounterNumber(index + 1)} / ${formatCounterNumber(total)}`;
-  dom.flashcardDots.querySelectorAll(".flashcard-dot").forEach((dot, dotIndex) => {
-    dot.classList.toggle("is-active", dotIndex === index);
+  loadTrack(queue[nextIdx], true);
+}
+
+function playPrevTrack() {
+  const queue = getWorkingQueue();
+  const total = queue.length;
+  if (total === 0) return;
+
+  if (dom.audioEl.currentTime > 3) {
+    dom.audioEl.currentTime = 0;
+    return;
+  }
+
+  const currentIdx = queue.findIndex((t) => t.id === appState.currentTrackId);
+  const prevIdx = currentIdx <= 0 ? total - 1 : currentIdx - 1;
+  loadTrack(queue[prevIdx], true);
+}
+
+function updateShuffleUI() {
+  dom.btnShuffle.classList.toggle("is-active", appState.isShuffle);
+  dom.btnShuffle.setAttribute("aria-pressed", String(appState.isShuffle));
+}
+
+function updateVolumeIcons() {
+  const muted = dom.audioEl.muted || dom.audioEl.volume === 0;
+  dom.iconVolOn.hidden = muted;
+  dom.iconVolOff.hidden = !muted;
+  dom.btnMute.setAttribute("aria-label", muted ? "إلغاء كتم الصوت" : "كتم الصوت");
+}
+
+function initMusicPlayer() {
+  buildPlaylistSwitcher();
+
+  /* Scope tabs */
+  dom.scopePlaylistBtn.addEventListener("click", () => setScope("playlist"));
+  dom.scopeAllBtn.addEventListener("click", () => setScope("all"));
+  dom.scopeFavoritesBtn.addEventListener("click", () => setScope("favorites"));
+
+  /* Search input */
+  dom.trackSearch.addEventListener("input", () => {
+    appState.searchQuery = dom.trackSearch.value;
+    renderCollectionView();
   });
 
-  const first = index === 0;
-  const last = index === total - 1;
-  dom.btnPrevCard.disabled = first;
-  dom.btnPrevMobile.disabled = first;
-  dom.btnNextCard.disabled = last;
-  dom.btnNextMobile.disabled = last;
+  /* Current track favorite button */
+  dom.btnFavCurrent.addEventListener("click", () => {
+    const current = getCurrentTrack();
+    if (current) toggleFavorite(current.id);
+  });
+
+  /* Main playback controls */
+  dom.btnPlayPause.addEventListener("click", togglePlayPause);
+  dom.btnNextTrack.addEventListener("click", playNextTrack);
+  dom.btnPrevTrack.addEventListener("click", playPrevTrack);
+
+  dom.btnPlayAll.addEventListener("click", () => {
+    if (appState.visibleTracks.length === 0) return;
+    appState.activeQueue = appState.visibleTracks.slice();
+    loadTrack(appState.activeQueue[0], true);
+  });
+
+  dom.btnShuffleAll.addEventListener("click", () => {
+    if (appState.visibleTracks.length === 0) return;
+    const shuffled = appState.visibleTracks.slice();
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    appState.isShuffle = true;
+    updateShuffleUI();
+    appState.activeQueue = shuffled;
+    loadTrack(shuffled[0], true);
+  });
+
+  dom.btnShuffle.addEventListener("click", () => {
+    appState.isShuffle = !appState.isShuffle;
+    updateShuffleUI();
+  });
+
+  dom.btnRepeat.addEventListener("click", () => {
+    if (appState.repeatMode === "off") appState.repeatMode = "all";
+    else if (appState.repeatMode === "all") appState.repeatMode = "one";
+    else appState.repeatMode = "off";
+
+    const isActive = appState.repeatMode !== "off";
+    dom.btnRepeat.classList.toggle("is-active", isActive);
+    dom.btnRepeat.setAttribute("aria-pressed", String(isActive));
+    dom.repeatOneBadge.hidden = appState.repeatMode !== "one";
+    dom.btnRepeat.title =
+      appState.repeatMode === "off"
+        ? "التكرار مغلق"
+        : appState.repeatMode === "all"
+        ? "تكرار القائمة"
+        : "تكرار الأغنية الحالية";
+  });
+
+  /* تفعيل حالة التكرار الافتراضية (تكرار القائمة) */
+  dom.btnRepeat.classList.add("is-active");
+  dom.btnRepeat.setAttribute("aria-pressed", "true");
+
+  /* شريط التقديم والتأخير */
+  dom.playerSeek.addEventListener("input", () => {
+    appState.isSeeking = true;
+    dom.playerCurrentTime.textContent = formatTime(Number(dom.playerSeek.value));
+  });
+  dom.playerSeek.addEventListener("change", () => {
+    if (Number.isFinite(dom.audioEl.duration)) {
+      dom.audioEl.currentTime = Number(dom.playerSeek.value);
+    }
+    appState.isSeeking = false;
+  });
+
+  /* مستوى الصوت وكتم الصوت */
+  dom.audioEl.volume = Number(dom.playerVolume.value);
+  dom.playerVolume.addEventListener("input", () => {
+    const vol = Number(dom.playerVolume.value);
+    dom.audioEl.volume = vol;
+    dom.audioEl.muted = vol === 0;
+    updateVolumeIcons();
+  });
+
+  dom.btnMute.addEventListener("click", () => {
+    dom.audioEl.muted = !dom.audioEl.muted;
+    updateVolumeIcons();
+  });
+
+  /* أحداث عنصر الصوت */
+  dom.audioEl.addEventListener("loadedmetadata", () => {
+    if (Number.isFinite(dom.audioEl.duration)) {
+      dom.playerDuration.textContent = formatTime(dom.audioEl.duration);
+      dom.playerSeek.max = String(dom.audioEl.duration);
+    }
+  });
+
+  dom.audioEl.addEventListener("timeupdate", () => {
+    if (appState.isSeeking) return;
+    const current = dom.audioEl.currentTime;
+    const dur = dom.audioEl.duration;
+    dom.playerCurrentTime.textContent = formatTime(current);
+    if (Number.isFinite(dur) && dur > 0) {
+      dom.playerDuration.textContent = formatTime(dur);
+      dom.playerSeek.max = String(dur);
+      dom.playerSeek.value = String(current);
+    }
+  });
+
+  dom.audioEl.addEventListener("ended", () => {
+    if (appState.repeatMode === "one") {
+      dom.audioEl.currentTime = 0;
+      playCurrentAudio();
+      return;
+    }
+
+    const queue = getWorkingQueue();
+    const currentIdx = queue.findIndex((t) => t.id === appState.currentTrackId);
+    const isLast = currentIdx >= queue.length - 1;
+
+    if (!isLast || appState.repeatMode === "all" || appState.isShuffle) {
+      playNextTrack();
+    } else {
+      setPlayingUI(false);
+    }
+  });
+
+  dom.audioEl.addEventListener("error", () => {
+    setPlayingUI(false);
+    const song = getCurrentTrack();
+    if (song) {
+      setStatusMessage(`لم يتم العثور على الملف الصوتي: ${song.audio}`);
+    }
+  });
+
+  /* تهيئة أولية لحالة القائمة الأولى والمفضلة */
+  renderCollectionView();
+  loadTrack(playlistsData[0].songs[0], false);
+  updateFavoriteButtonsUI();
 }
 
-function goToNextSong() {
-  const total = (songsData[appState.currentArtist] || []).length;
-  if (appState.currentSongIndex < total - 1) {
-    appState.currentSongIndex += 1;
-    renderSongCard("next");
-  }
-}
-
-function goToPrevSong() {
-  if (appState.currentSongIndex > 0) {
-    appState.currentSongIndex -= 1;
-    renderSongCard("prev");
-  }
-}
-
-function initSongControls() {
-  dom.btnNextCard.addEventListener("click", goToNextSong);
-  dom.btnPrevCard.addEventListener("click", goToPrevSong);
-  dom.btnNextMobile.addEventListener("click", goToNextSong);
-  dom.btnPrevMobile.addEventListener("click", goToPrevSong);
-
-  if (dom.btnRevealAnswer) {
-    dom.btnRevealAnswer.addEventListener("click", () => {
-      setDetailsVisibility(!appState.isDetailsRevealed);
-    });
-  }
-
-  if (dom.flashcardImage) {
-    dom.flashcardImage.addEventListener("error", () => {
-      dom.flashcardImageContainer.classList.add("is-empty");
-    });
-  }
-
-  dom.flashcardEl.addEventListener("touchstart", (event) => {
-    appState.touchStartX = event.changedTouches[0].screenX;
-  }, { passive: true });
-
-  dom.flashcardEl.addEventListener("touchend", (event) => {
-    appState.touchEndX = event.changedTouches[0].screenX;
-    const difference = appState.touchEndX - appState.touchStartX;
-    if (Math.abs(difference) < 45) return;
-    // في واجهة RTL: السحب لليمين يعرض الأغنية التالية.
-    if (difference > 0) goToNextSong();
-    else goToPrevSong();
-  }, { passive: true });
-}
-
+/* ================================================================
+   اختصارات لوحة المفاتيح وتغيير حجم الشاشة
+   ================================================================ */
 function initKeyboardAndResize() {
   document.addEventListener("keydown", (event) => {
-    if (appState.currentScreen === "screen-flashcards") {
-      if (event.key === "ArrowLeft") goToNextSong();
-      else if (event.key === "ArrowRight") goToPrevSong();
-      else if (event.key === "Escape") navigateToScreen("screen-music-hub");
+    const activeTag = document.activeElement ? document.activeElement.tagName : "";
+    const isTypingOrSliding = activeTag === "INPUT" || activeTag === "TEXTAREA";
+
+    if (appState.currentScreen === "screen-player") {
+      if (event.key === "Escape") {
+        navigateToScreen("screen-music-hub");
+        return;
+      }
+      if (isTypingOrSliding) return;
+
+      if (event.key === "ArrowLeft") playNextTrack();
+      else if (event.key === "ArrowRight") playPrevTrack();
+      else if (event.key === " " && activeTag !== "BUTTON") {
+        event.preventDefault();
+        togglePlayPause();
+      }
     } else if (event.key === "Escape" && appState.currentScreen === "screen-music-hub") {
       navigateToScreen("screen-welcome");
     }
@@ -729,10 +1250,13 @@ function initKeyboardAndResize() {
   });
 }
 
+/* ================================================================
+   زر تبديل وضع السودان (Theme Toggle)
+   ================================================================ */
 function initThemeToggle() {
-  const toggle = getElement("theme-toggle");
-  const label = getElement("theme-toggle-label");
-  const icon = getElement("theme-toggle-icon");
+  const toggle = getEl("theme-toggle");
+  const label = getEl("theme-toggle-label");
+  const icon = getEl("theme-toggle-icon");
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   if (!toggle || !label || !icon) return;
@@ -753,7 +1277,7 @@ function initThemeToggle() {
 
     if (savePreference) {
       try {
-        window.localStorage.setItem("sudanese-heritage-theme-v4", useSudanMode ? "sudan" : "default");
+        window.localStorage.setItem(THEME_KEY, useSudanMode ? "sudan" : "default");
       } catch (error) {
         // The theme still works when browser storage is unavailable.
       }
@@ -762,9 +1286,9 @@ function initThemeToggle() {
 
   let savedTheme = "default";
   try {
-    savedTheme = window.localStorage.getItem("sudanese-heritage-theme-v4") || "default";
+    savedTheme = window.localStorage.getItem(THEME_KEY) || "default";
   } catch (error) {
-    // Use the light theme when browser storage is unavailable.
+    // Use the default heritage theme when browser storage is unavailable.
   }
 
   applyTheme(savedTheme === "sudan" ? "sudan" : "default", false);
@@ -779,10 +1303,9 @@ function initApp() {
   initThemeToggle();
   initWelcomeScreen();
   initNavigationButtons();
-  initArtistHub();
-  initSongControls();
+  initCategoriesHub();
+  initMusicPlayer();
   initKeyboardAndResize();
 }
 
-// السكربت محمّل باستخدام defer، لذلك عناصر الصفحة أصبحت قابلة للوصول هنا.
 initApp();
