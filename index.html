@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FAF5ED" />
   <title>اليوم التراثي السوداني | أغاني وأغاني</title>
+  <meta name="description" content="رحلة تفاعلية نحتفي فيها بروائع الغناء السوداني وأعلامه عبر 8 قوائم تشغيل موسيقية." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- ملف التنسيقات الخارجي -->
-  <link rel="stylesheet" href="css/style.css?v=11" />
+  <link rel="stylesheet" href="css/style.css?v=12" />
 
   <!-- defer يجعل JavaScript يعمل بعد تحليل HTML -->
   <script src="js/script.js" defer></script>
@@ -34,8 +35,13 @@
 
   <main id="app" class="app-container">
     <!-- 1. شاشة الترحيب -->
-    <section id="screen-welcome" class="screen screen--active welcome-screen"
-      role="button" tabindex="0" aria-label="شاشة الترحيب، اضغط في أي مكان للاستمرار">
+    <section
+      id="screen-welcome"
+      class="screen screen--active welcome-screen"
+      role="button"
+      tabindex="0"
+      aria-label="شاشة الترحيب، اضغط في أي مكان للاستمرار"
+    >
       <div id="floating-greetings" class="floating-greetings" aria-hidden="true"></div>
       <div class="welcome-center">
         <div class="welcome-emblem" aria-hidden="true">
@@ -48,19 +54,30 @@
         <span class="welcome-kicker">حبابكم عشرة نورتونا</span>
         <h1 class="welcome-title">أهلاً بيكم في اليوم التراثي السوداني</h1>
         <p class="welcome-subtitle">رحلة تفاعلية نحتفي فيها بروائع الغناء السوداني وأعلامه</p>
-        <div class="welcome-prompt"><span class="pulse-dot" aria-hidden="true"></span><span>ااتفضل ادخل حبابك</span></div>
+        <div class="welcome-prompt">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>ااتفضل ادخل حبابك</span>
+        </div>
       </div>
     </section>
 
-    <!-- 2. فقاعات الفنانين (قسم أغاني وأغاني) -->
+    <!-- 2. شاشة الفئات (8 قوائم تشغيل) -->
     <section id="screen-music-hub" class="screen culture-hub-screen" aria-hidden="true">
       <header class="screen-header">
-        <button type="button" class="btn-back" data-target="screen-welcome"><span class="btn-back-icon" aria-hidden="true">→</span><span>شاشة الترحيب</span></button>
+        <button type="button" class="btn-back" data-target="screen-welcome">
+          <span class="btn-back-icon" aria-hidden="true">→</span>
+          <span>شاشة الترحيب</span>
+        </button>
         <div class="brand-badge">أغاني وأغاني</div>
       </header>
-      <div class="hub-intro"><p>اختر أحد أعلام الغناء السوداني لاستعراض باقة من أغانيه</p></div>
+
+      <div class="hub-intro">
+        <p>اختر إحدى الفئات الثماني للاستماع إلى قائمة التشغيل الخاصة بها</p>
+      </div>
+
       <div id="bubble-hub" class="bubble-hub">
         <svg id="hub-connectors" class="hub-connectors" aria-hidden="true"></svg>
+
         <div id="bubble-center" class="bubble-center" role="region" aria-label="أغاني وأغاني">
           <div class="bubble-center-ring" aria-hidden="true"></div>
           <span class="bubble-center-label">الموسيقى والغناء</span>
@@ -68,111 +85,285 @@
         </div>
 
         <div class="bubble-branches-grid">
-          <button type="button" class="bubble-branch" data-artist="alkashif">
+          <button type="button" class="bubble-branch" data-playlist="01-mahmoud-abdel-aziz">
             <span class="bubble-branch-num">01</span>
-            <span class="bubble-branch-title">إبراهيم الكاشف</span>
-            <span class="bubble-branch-meta">4 أغنيات</span>
-          </button>
-          <button type="button" class="bubble-branch" data-artist="osman_hussein">
-            <span class="bubble-branch-num">02</span>
-            <span class="bubble-branch-title">عثمان حسين</span>
-            <span class="bubble-branch-meta">4 أغنيات</span>
-          </button>
-          <button type="button" class="bubble-branch" data-artist="wardi">
-            <span class="bubble-branch-num">03</span>
-            <span class="bubble-branch-title">محمد وردي</span>
-            <span class="bubble-branch-meta">5 أغنيات</span>
-          </button>
-          <button type="button" class="bubble-branch" data-artist="ahmed_almustafa">
-            <span class="bubble-branch-num">04</span>
-            <span class="bubble-branch-title">أحمد المصطفى</span>
-            <span class="bubble-branch-meta">4 أغنيات</span>
-          </button>
-          <button type="button" class="bubble-branch" data-artist="sayed_khalifa">
-            <span class="bubble-branch-num">05</span>
-            <span class="bubble-branch-title">سيد خليفة</span>
-            <span class="bubble-branch-meta">4 أغنيات</span>
-          </button>
-          <button type="button" class="bubble-branch" data-artist="zidan_ibrahim">
-            <span class="bubble-branch-num">06</span>
-            <span class="bubble-branch-title">زيدان إبراهيم</span>
-            <span class="bubble-branch-meta">4 أغنيات</span>
-          </button>
-          <button type="button" class="bubble-branch" data-artist="mohamed_alamin">
-            <span class="bubble-branch-num">07</span>
-            <span class="bubble-branch-title">محمد الأمين</span>
-            <span class="bubble-branch-meta">4 أغنيات</span>
-          </button>
-          <button type="button" class="bubble-branch" data-artist="mustafa_sid_ahmed">
-            <span class="bubble-branch-num">08</span>
-            <span class="bubble-branch-title">مصطفى سيد أحمد</span>
-            <span class="bubble-branch-meta">4 أغنيات</span>
-          </button>
-          <button type="button" class="bubble-branch" data-artist="abdelaziz_dawoud">
-            <span class="bubble-branch-num">09</span>
-            <span class="bubble-branch-title">عبد العزيز محمد داوود</span>
+            <span class="bubble-branch-title">محمود عبد العزيز - الأغنية الحديثة</span>
             <span class="bubble-branch-meta">3 أغنيات</span>
           </button>
-          <button type="button" class="bubble-branch" data-artist="albalabil">
-            <span class="bubble-branch-num">10</span>
-            <span class="bubble-branch-title">فرقة البلابل</span>
-            <span class="bubble-branch-meta">4 أغنيات</span>
+
+          <button type="button" class="bubble-branch" data-playlist="02-kordofan-darfur-tradition">
+            <span class="bubble-branch-num">02</span>
+            <span class="bubble-branch-title">تراث كردفان ودارفور وغرب السودان</span>
+            <span class="bubble-branch-meta">8 أغنيات</span>
           </button>
-          <button type="button" class="bubble-branch" data-artist="mahmoud_abdelaziz">
-            <span class="bubble-branch-num">11</span>
-            <span class="bubble-branch-title">محمود عبد العزيز</span>
-            <span class="bubble-branch-meta">4 أغنيات</span>
+
+          <button type="button" class="bubble-branch" data-playlist="03-traditional-hamasa">
+            <span class="bubble-branch-num">03</span>
+            <span class="bubble-branch-title">أغاني الحماسة والتراث الشعبي</span>
+            <span class="bubble-branch-meta">6 أغنيات</span>
           </button>
-          <button type="button" class="bubble-branch" data-artist="igd_aljallad">
-            <span class="bubble-branch-num">12</span>
-            <span class="bubble-branch-title">فرقة عقد الجلاد</span>
-            <span class="bubble-branch-meta">4 أغنيات</span>
+
+          <button type="button" class="bubble-branch" data-playlist="04-national-patriotic">
+            <span class="bubble-branch-num">04</span>
+            <span class="bubble-branch-title">الأغاني الوطنية</span>
+            <span class="bubble-branch-meta">6 أغنيات</span>
+          </button>
+
+          <button type="button" class="bubble-branch" data-playlist="05-classic-golden-era">
+            <span class="bubble-branch-num">05</span>
+            <span class="bubble-branch-title">رواد العصر الذهبي</span>
+            <span class="bubble-branch-meta">13 أغنية</span>
+          </button>
+
+          <button type="button" class="bubble-branch" data-playlist="06-female-pioneers">
+            <span class="bubble-branch-num">06</span>
+            <span class="bubble-branch-title">أصوات نسائية</span>
+            <span class="bubble-branch-meta">5 أغنيات</span>
+          </button>
+
+          <button type="button" class="bubble-branch" data-playlist="07-jazz-and-modern">
+            <span class="bubble-branch-num">07</span>
+            <span class="bubble-branch-title">الجاز والتجديد</span>
+            <span class="bubble-branch-meta">7 أغنيات</span>
+          </button>
+
+          <button type="button" class="bubble-branch" data-playlist="08-mdeeh-nabawei">
+            <span class="bubble-branch-num">08</span>
+            <span class="bubble-branch-title">المدائح النبوية</span>
+            <span class="bubble-branch-meta">أغنيتان</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 3. أغاني الفنان المختار -->
-    <section id="screen-flashcards" class="screen flashcards-screen" aria-hidden="true">
+    <!-- 3. مشغل الموسيقى وقوائم التشغيل الثمانية -->
+    <section id="screen-player" class="screen player-screen" aria-hidden="true">
       <header class="screen-header">
-        <button type="button" id="btn-back-to-hub" class="btn-back" data-target="screen-music-hub"><span class="btn-back-icon" aria-hidden="true">→</span><span>العودة للفنانين</span></button>
-        <div id="flashcard-category-badge" class="brand-badge">اسم الفنان</div>
+        <button type="button" id="btn-back-to-hub" class="btn-back" data-target="screen-music-hub">
+          <span class="btn-back-icon" aria-hidden="true">→</span>
+          <span>العودة للفئات</span>
+        </button>
+        <div id="player-category-badge" class="brand-badge">قوائم التشغيل</div>
       </header>
-      <div class="flashcards-wrapper">
-        <div class="flashcard-header-info">
-          <h2 id="flashcard-category-title" class="flashcard-category-title">اسم الفنان</h2>
-          <div id="flashcard-dots" class="flashcard-dots" aria-label="مؤشر الأغاني"></div>
-        </div>
-        <div class="flashcard-stage">
-          <button type="button" id="btn-prev-card" class="nav-arrow-btn" aria-label="الأغنية السابقة"><span>→</span><span>السابق</span></button>
-          <article id="flashcard-card" class="flashcard" aria-live="polite" aria-atomic="true">
-            <div class="flashcard-top-border" aria-hidden="true"></div>
-            <div id="flashcard-image-container" class="flashcard-image-container is-empty"><img id="flashcard-image" class="flashcard-image" src="" alt="" /></div>
-            <div class="flashcard-content">
-              <span id="flashcard-tag" class="flashcard-tag">أغنية مختارة</span>
-              <h3 id="flashcard-title" class="flashcard-title">اسم الأغنية</h3>
-              <p id="flashcard-text" class="flashcard-text">نبذة عن الأغنية</p>
 
-              <div id="flashcard-audio-container" class="flashcard-audio-container" hidden>
-                <audio id="flashcard-audio" class="flashcard-audio" controls preload="none"></audio>
+      <div class="player-wrapper">
+        <!-- شريط التصفية: القوائم / الكل / المفضلة -->
+        <div class="library-scope-bar">
+          <div class="scope-tabs" role="tablist" aria-label="تصفية المكتبة">
+            <button type="button" id="scope-playlists" class="scope-tab is-active" role="tab" aria-selected="true" data-scope="playlists">
+              القوائم (8)
+            </button>
+            <button type="button" id="scope-all" class="scope-tab" role="tab" aria-selected="false" data-scope="all">
+              الكل (50)
+            </button>
+            <button type="button" id="scope-favorites" class="scope-tab" role="tab" aria-selected="false" data-scope="favorites">
+              المفضلة (<span id="favorites-count">0</span>)
+            </button>
+          </div>
+
+          <div class="player-search-box">
+            <input
+              type="search"
+              id="player-search-input"
+              class="player-search-input"
+              placeholder="ابحث باسم الأغنية أو الفنان..."
+              aria-label="ابحث باسم الأغنية أو الفنان"
+            />
+          </div>
+        </div>
+
+        <!-- شريط التنقل السريع بين الـ 8 قوائم تشغيل -->
+        <nav id="playlist-switcher" class="playlist-switcher" aria-label="قوائم التشغيل الثمانية"></nav>
+
+        <!-- بطاقة مشغل الموسيقى -->
+        <div class="music-player-card">
+          <div class="player-top-border" aria-hidden="true"></div>
+
+          <div class="music-player-layout">
+            <!-- لوحة التشغيل الحالية -->
+            <div class="now-playing-panel">
+              <div class="player-disc-wrap">
+                <div id="player-disc" class="player-disc" aria-hidden="true">
+                  <div class="player-disc-grooves"></div>
+                  <div class="player-disc-label">
+                    <span id="player-disc-num" class="player-disc-num">01</span>
+                  </div>
+                </div>
               </div>
 
-              <button type="button" id="btn-reveal-answer" class="btn-reveal-answer" aria-expanded="false" aria-controls="flashcard-answer-box">
-                <span>تفاصيل الأغنية</span>
-              </button>
+              <div class="now-playing-meta">
+                <span id="player-playlist-tag" class="player-playlist-tag">القائمة المختارة</span>
+                <div class="now-playing-title-row">
+                  <h2 id="player-song-title" class="player-song-title">اسم الأغنية</h2>
+                  <button
+                    type="button"
+                    id="btn-current-favorite"
+                    class="fav-icon-btn"
+                    aria-pressed="false"
+                    aria-label="إضافة الأغنية الحالية للمفضلة"
+                    title="إضافة للمفضلة"
+                  >
+                    <svg viewBox="0 0 24 24" class="heart-icon" aria-hidden="true">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                  </button>
+                </div>
+                <p id="player-song-artist" class="player-song-artist">اسم الفنان</p>
+              </div>
 
-              <div id="flashcard-answer-box" class="flashcard-answer-box" hidden>
-                <span class="flashcard-answer-label">نبذة وكلمات</span>
-                <p id="flashcard-answer-text" class="flashcard-answer-text"></p>
+              <!-- شريط التقدم والوقت -->
+              <div class="player-progress-area" dir="ltr">
+                <span id="player-current-time" class="player-time">0:00</span>
+                <input
+                  id="player-seek"
+                  class="player-range"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="0"
+                  step="0.1"
+                  aria-label="تقديم أو تأخير الأغنية"
+                />
+                <span id="player-duration" class="player-time">0:00</span>
+              </div>
+
+              <!-- أزرار التحكم بالموسيقى -->
+              <div class="player-controls" aria-label="أزرار التحكم بالمشغل">
+                <button
+                  type="button"
+                  id="btn-shuffle"
+                  class="player-ctrl-btn"
+                  aria-pressed="false"
+                  aria-label="تشغيل عشوائي"
+                  title="تشغيل عشوائي"
+                >
+                  <svg viewBox="0 0 24 24" class="ctrl-icon" aria-hidden="true">
+                    <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  id="btn-prev-track"
+                  class="player-ctrl-btn"
+                  aria-label="الأغنية السابقة"
+                  title="الأغنية السابقة"
+                >
+                  <svg viewBox="0 0 24 24" class="ctrl-icon" aria-hidden="true">
+                    <path d="M5 4l10 8-10 8V4zM19 5v14" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  id="btn-play-pause"
+                  class="player-play-btn"
+                  aria-label="تشغيل"
+                  title="تشغيل / إيقاف مؤقت"
+                >
+                  <svg id="icon-play" viewBox="0 0 24 24" class="ctrl-icon-main" aria-hidden="true">
+                    <polygon points="7,4 20,12 7,20" fill="currentColor" stroke="none" />
+                  </svg>
+                  <svg id="icon-pause" viewBox="0 0 24 24" class="ctrl-icon-main" aria-hidden="true" hidden>
+                    <rect x="6" y="4" width="4.5" height="16" rx="1" fill="currentColor" stroke="none" />
+                    <rect x="13.5" y="4" width="4.5" height="16" rx="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  id="btn-next-track"
+                  class="player-ctrl-btn"
+                  aria-label="الأغنية التالية"
+                  title="الأغنية التالية"
+                >
+                  <svg viewBox="0 0 24 24" class="ctrl-icon" aria-hidden="true">
+                    <path d="M19 20L9 12l10-8v16zM5 19V5" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  id="btn-repeat"
+                  class="player-ctrl-btn"
+                  aria-pressed="false"
+                  aria-label="تكرار"
+                  title="تكرار القائمة"
+                >
+                  <svg viewBox="0 0 24 24" class="ctrl-icon" aria-hidden="true">
+                    <path d="M17 1l4 4-4 4" />
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                    <path d="M7 23l-4-4 4-4" />
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                  </svg>
+                  <span id="repeat-one-badge" class="repeat-one-badge" hidden>1</span>
+                </button>
+              </div>
+
+              <!-- التحكم بالصوت -->
+              <div class="player-volume-row">
+                <button
+                  type="button"
+                  id="btn-mute"
+                  class="player-volume-btn"
+                  aria-label="كتم الصوت"
+                  title="كتم / تشغيل الصوت"
+                >
+                  <svg id="icon-vol-on" viewBox="0 0 24 24" class="ctrl-icon" aria-hidden="true">
+                    <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  <svg id="icon-vol-off" viewBox="0 0 24 24" class="ctrl-icon" aria-hidden="true" hidden>
+                    <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" />
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                  </svg>
+                </button>
+                <input
+                  id="player-volume"
+                  class="player-range player-volume-slider"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.02"
+                  value="0.85"
+                  dir="ltr"
+                  aria-label="مستوى الصوت"
+                />
+              </div>
+
+              <p id="player-audio-status" class="player-audio-status" hidden></p>
+
+              <!-- عنصر الصوت الفعلي -->
+              <audio id="audio-element" preload="metadata"></audio>
+            </div>
+
+            <!-- قائمة الأغاني داخل الفئة المختارة -->
+            <div class="playlist-tracks-panel">
+              <div class="playlist-tracks-header">
+                <div class="playlist-header-copy">
+                  <h3 id="playlist-heading" class="playlist-heading">اسم الفئة</h3>
+                  <p id="playlist-description" class="playlist-description"></p>
+                  <p id="playlist-submeta" class="playlist-submeta">عدد الأغاني</p>
+                </div>
+                <div class="playlist-header-actions">
+                  <button type="button" id="btn-play-all" class="btn-play-all">
+                    <span>تشغيل القائمة</span>
+                  </button>
+                  <button type="button" id="btn-play-shuffle" class="btn-play-secondary">
+                    <span>عشوائي</span>
+                  </button>
+                </div>
+              </div>
+
+              <ul id="playlist-tracklist" class="playlist-tracklist" aria-label="أغاني القائمة"></ul>
+              <div id="playlist-empty-state" class="playlist-empty-state" hidden>
+                <p id="playlist-empty-title" class="playlist-empty-title">لا توجد نتائج</p>
+                <p id="playlist-empty-desc" class="playlist-empty-desc"></p>
               </div>
             </div>
-            <footer class="flashcard-footer"><span class="flashcard-swipe-hint">يمكنك السحب يميناً أو يساراً للتنقل بين الأغاني</span><span id="flashcard-counter" class="flashcard-counter" dir="ltr">01 / 04</span></footer>
-          </article>
-          <button type="button" id="btn-next-card" class="nav-arrow-btn" aria-label="الأغنية التالية"><span>التالي</span><span>←</span></button>
-        </div>
-        <div class="flashcard-mobile-controls">
-          <button type="button" id="btn-prev-card-mobile" class="btn-mobile-nav" aria-label="الأغنية السابقة"><span>→</span><span>السابق</span></button>
-          <button type="button" id="btn-next-card-mobile" class="btn-mobile-nav" aria-label="الأغنية التالية"><span>التالي</span><span>←</span></button>
+          </div>
         </div>
       </div>
     </section>
