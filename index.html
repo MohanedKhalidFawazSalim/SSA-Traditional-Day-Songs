@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FAF5ED" />
-  <title>اليوم التراثي السوداني | أغاني وأغاني</title>
+  <title>اليوم التراثي السوداني</title>
   <meta name="description" content="رحلة تفاعلية نحتفي فيها بروائع الغناء السوداني عبر 8 قوائم تشغيل موسيقية." />
-  <meta property="og:title" content="اليوم التراثي السوداني | أغاني وأغاني" />
+  <meta property="og:title" content="اليوم التراثي السوداني" />
   <meta property="og:description" content="رحلة تفاعلية نحتفي فيها بروائع الغناء السوداني عبر 8 قوائم تشغيل موسيقية." />
   <meta property="og:type" content="website" />
 
@@ -14,16 +14,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- ملف التنسيقات الخارجي -->
-  <link rel="stylesheet" href="css/style.css?v=13" />
-
-  <!-- defer يجعل JavaScript يعمل بعد تحليل HTML -->
-  <script src="js/script.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
   <div class="heritage-pattern-overlay" aria-hidden="true"></div>
 
-  <!-- Global theme switch: stays visible on every screen. -->
+  <!-- زر تبديل وضع السودان -->
   <button
     id="theme-toggle"
     class="theme-toggle"
@@ -56,7 +53,7 @@
         </div>
         <span class="welcome-kicker">حبابكم عشرة نورتونا</span>
         <h1 class="welcome-title">أهلاً بيكم في اليوم التراثي السوداني</h1>
-        <p class="welcome-subtitle">رحلة تفاعلية نحتفي فيها بروائع الغناء السوداني وأعلامه</p>
+        <p class="welcome-subtitle">رحلة تفاعلية نحتفي فيها بروائع الغناء السوداني وألوانه</p>
         <div class="welcome-prompt">
           <span class="pulse-dot" aria-hidden="true"></span>
           <span>ااتفضل ادخل حبابك</span>
@@ -71,7 +68,6 @@
           <span class="btn-back-icon" aria-hidden="true">→</span>
           <span>شاشة الترحيب</span>
         </button>
-        <div class="brand-badge">أغاني وأغاني</div>
       </header>
 
       <div class="hub-intro">
@@ -81,10 +77,10 @@
       <div id="bubble-hub" class="bubble-hub">
         <svg id="hub-connectors" class="hub-connectors" aria-hidden="true"></svg>
 
-        <div id="bubble-center" class="bubble-center" role="region" aria-label="أغاني وأغاني">
+        <div id="bubble-center" class="bubble-center" role="region" aria-label="الموسيقى والغناء السوداني">
           <div class="bubble-center-ring" aria-hidden="true"></div>
           <span class="bubble-center-label">الموسيقى والغناء</span>
-          <h2 class="bubble-center-title">أغاني وأغاني</h2>
+          <h2 class="bubble-center-title">التراث الغنائي</h2>
         </div>
 
         <div class="bubble-branches-grid">
@@ -146,33 +142,15 @@
           <span class="btn-back-icon" aria-hidden="true">→</span>
           <span>العودة للفئات</span>
         </button>
-        <div id="player-category-badge" class="brand-badge">أغاني وأغاني</div>
       </header>
 
       <div class="player-wrapper">
-        <!-- شريط التصفية والتنقل السريع بين القوائم والكل والمفضلة -->
-        <div class="player-top-nav">
-          <div class="scope-tabs" role="tablist" aria-label="عرض المكتبة">
-            <button type="button" id="scope-playlist" class="scope-tab is-active" role="tab" aria-selected="true">
-              القوائم (8)
-            </button>
-            <button type="button" id="scope-all" class="scope-tab" role="tab" aria-selected="false">
-              الكل (50)
-            </button>
-            <button type="button" id="scope-favorites" class="scope-tab" role="tab" aria-selected="false">
-              المفضلة (<span id="favorites-count">0</span>)
-            </button>
-          </div>
+        <nav id="playlist-switcher" class="playlist-switcher" aria-label="قوائم التشغيل الثمانية"></nav>
 
-          <nav id="playlist-switcher" class="playlist-switcher" aria-label="قوائم التشغيل الثمانية"></nav>
-        </div>
-
-        <!-- جسم مشغل الموسيقى -->
         <div class="music-player-card">
           <div class="player-top-border" aria-hidden="true"></div>
 
           <div class="music-player-layout">
-            <!-- لوحة التشغيل الحالية -->
             <div class="now-playing-panel">
               <div class="player-disc-wrap">
                 <div id="player-disc" class="player-disc" aria-hidden="true">
@@ -185,25 +163,10 @@
 
               <div class="now-playing-meta">
                 <span id="player-playlist-tag" class="player-playlist-tag">القائمة المختارة</span>
-                <div class="now-playing-title-row">
-                  <h2 id="player-song-title" class="player-song-title">اسم الأغنية</h2>
-                  <button
-                    type="button"
-                    id="btn-fav-current"
-                    class="btn-fav-icon"
-                    aria-pressed="false"
-                    aria-label="إضافة للمفضلة"
-                    title="إضافة / إزالة من المفضلة"
-                  >
-                    <svg viewBox="0 0 24 24" class="heart-svg" aria-hidden="true">
-                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                    </svg>
-                  </button>
-                </div>
+                <h2 id="player-song-title" class="player-song-title">اسم الأغنية</h2>
                 <p id="player-song-artist" class="player-song-artist">اسم الفنان</p>
               </div>
 
-              <!-- شريط التقدم والوقت -->
               <div class="player-progress-area" dir="ltr">
                 <span id="player-current-time" class="player-time">0:00</span>
                 <input
@@ -219,7 +182,6 @@
                 <span id="player-duration" class="player-time">0:00</span>
               </div>
 
-              <!-- أزرار التحكم بالموسيقى -->
               <div class="player-controls" aria-label="أزرار التحكم بالمشغل">
                 <button
                   type="button"
@@ -278,7 +240,7 @@
                   type="button"
                   id="btn-repeat"
                   class="player-ctrl-btn"
-                  aria-pressed="true"
+                  aria-pressed="false"
                   aria-label="تكرار"
                   title="تكرار القائمة"
                 >
@@ -292,7 +254,6 @@
                 </button>
               </div>
 
-              <!-- التحكم بالصوت -->
               <div class="player-volume-row">
                 <button
                   type="button"
@@ -326,42 +287,21 @@
               </div>
 
               <p id="player-audio-status" class="player-audio-status" hidden></p>
-
-              <!-- عنصر الصوت الفعلي المرتبط بمسارات الملفات الأصلية -->
               <audio id="audio-element" preload="metadata"></audio>
             </div>
 
-            <!-- قائمة الأغاني داخل الفئة المختارة -->
             <div class="playlist-tracks-panel">
               <div class="playlist-tracks-header">
-                <div class="playlist-header-text">
+                <div>
                   <h3 id="playlist-heading" class="playlist-heading">اسم الفئة</h3>
-                  <p id="playlist-description" class="playlist-description"></p>
                   <p id="playlist-submeta" class="playlist-submeta">عدد الأغاني</p>
                 </div>
-                <div class="playlist-header-actions">
-                  <button type="button" id="btn-play-all" class="btn-play-all">
-                    <span>تشغيل القائمة</span>
-                  </button>
-                  <button type="button" id="btn-shuffle-all" class="btn-shuffle-all">
-                    <span>عشوائي</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- بحث داخل الأغاني -->
-              <div class="track-search-wrap">
-                <input
-                  type="search"
-                  id="track-search"
-                  class="track-search-input"
-                  placeholder="ابحث باسم الأغنية أو الفنان..."
-                  aria-label="البحث في الأغاني"
-                />
+                <button type="button" id="btn-play-all" class="btn-play-all">
+                  <span>تشغيل القائمة</span>
+                </button>
               </div>
 
               <ul id="playlist-tracklist" class="playlist-tracklist" aria-label="أغاني القائمة"></ul>
-              <p id="playlist-empty" class="playlist-empty" hidden>لا توجد أغاني مطابقة للعرض حالياً.</p>
             </div>
           </div>
         </div>
